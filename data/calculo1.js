@@ -60,6 +60,8 @@ const SVG_CON_GRA_001 = `<svg width="650" height="350" viewBox="0 0 650 350" xml
 
 window.COURSES_DATA["calc1"] = {
   name: "Cálculo 1",
+  icon: "📐",
+  periodo: 1,
   originConfig: {
     "Prova antiga": { sequential: true },
     "Dado em aula": { sequential: false },

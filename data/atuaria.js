@@ -2,6 +2,8 @@ window.COURSES_DATA = window.COURSES_DATA || {};
 
 window.COURSES_DATA["atuaria"] = {
   name: "Introdução à Atuária",
+  icon: "📉",
+  periodo: 1,
   originConfig: {
     "Lista de Revisão": { sequential: true },
     "Lista Matéria": { sequential: true }

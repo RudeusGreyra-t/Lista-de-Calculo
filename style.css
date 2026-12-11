@@ -757,3 +757,95 @@ footer.credit {
 .sub-item .resposta {
   margin-top: 12px;
 }
+/* ======================= SELETOR DE DISCIPLINAS POR PERÍODO ======================= */
+.course-picker { position: relative; }
+.course-picker-btn {
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-main);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.course-picker-btn:hover { border-color: var(--text-muted); }
+.course-picker.open .course-picker-btn {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.1);
+}
+.course-picker-caret { color: var(--text-muted); font-size: 12px; }
+.course-picker-menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  min-width: 250px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+  padding: 6px;
+  z-index: 200;
+  flex-direction: column;
+  gap: 2px;
+}
+.course-picker.open .course-picker-menu { display: flex; }
+.course-period-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  padding: 6px 10px 4px;
+}
+.course-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 14px;
+  color: var(--text-main);
+  cursor: pointer;
+}
+.course-item:hover { background: var(--bg); }
+.course-item.active { color: var(--accent); font-weight: 700; background: rgba(37, 99, 235, 0.08); }
+.course-period {
+  border-top: 1px solid var(--border);
+  margin-top: 4px;
+  padding-top: 4px;
+}
+.course-period summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  user-select: none;
+}
+.course-period summary::-webkit-details-marker { display: none; }
+.course-period summary::after { content: "▸"; margin-left: auto; transition: transform 0.15s; }
+.course-period[open] summary::after { transform: rotate(90deg); }
+.course-period summary:hover { background: var(--bg); color: var(--text-main); }
+.course-period-count {
+  font-size: 11px;
+  background: var(--border);
+  color: var(--text-muted);
+  border-radius: 999px;
+  padding: 1px 7px;
+}
+.course-period-items { padding-left: 10px; display: flex; flex-direction: column; gap: 2px; }

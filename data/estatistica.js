@@ -36,6 +36,8 @@ const SVG_EST_ASSIM_001 = `<svg viewBox="0 0 500 200" width="480" height="190" x
 
 window.COURSES_DATA["estatistica"] = {
   name: "AED - Estatística",
+  icon: "📊",
+  periodo: 1,
   originConfig: {
     "Lista P1": { sequential: true },
     "Lista P2": { sequential: true },

@@ -56,13 +56,21 @@ function origemCategoria(origem){
 }
 function origCSSClass(origem){
   if(!origem) return "orig-ia";
+  if(origem.startsWith("Lista Oficial")) return "orig-prova";
   if(origem.startsWith("Prova antiga") || origem === "Provas") return "orig-prova";
   if(origem.startsWith("Dado em aula") || origem.includes("revisão")) return "orig-aula";
   return "orig-ia";
 }
 
 /* ======================= CONTROLE DE MATÉRIAS E ESTADO ======================= */
-let currentCourseKey = localStorage.getItem("selected_course") || "calc1";
+const DEFAULT_COURSE = "calc2";
+// Na virada para o 2º período, todo mundo abre direto em Cálculo 2 uma vez;
+// depois disso, a última matéria escolhida volta a ser lembrada.
+if (localStorage.getItem("periodo_atual") !== "2") {
+  localStorage.setItem("selected_course", DEFAULT_COURSE);
+  localStorage.setItem("periodo_atual", "2");
+}
+let currentCourseKey = localStorage.getItem("selected_course") || DEFAULT_COURSE;
 let DATA = [];
 let SECTION_ORDER = [];
 let SECTION_TITLES = {};
@@ -85,9 +93,11 @@ function loadCourse(courseKey) {
   localStorage.setItem("selected_course", courseKey);
   
   const course = window.COURSES_DATA[courseKey];
+  const icon = course.icon || "📐";
   document.getElementById("pageTitle").textContent = `Lista de Revisão: ${course.name}`;
-  document.getElementById("floatingCourseTitle").textContent = `📐 ${course.name}`;
-  document.getElementById("courseSelect").value = courseKey;
+  document.getElementById("floatingCourseTitle").textContent = `${icon} ${course.name}`;
+  buildCoursePicker();
+  currentEtapaFilter = course.defaultEtapa || "P2";
 
   DATA = course.topics;
   SECTION_ORDER = course.sections.map(s => s.id);
@@ -418,6 +428,7 @@ function createCard(ex, group) {
     <div class="meta">
       <span><b>Matéria:</b> ${group.materia || SECTION_TITLES[group.secId]}</span>
       <span><b>Subtópico:</b> ${group.subtopico}</span>
+      ${ex.ref ? `<span><b>Referência:</b> ${ex.ref}</span>` : ""}
     </div>
     <div class="enunciado">${parseWebTex(ex.enunciado)}</div>
     ${ex.svg && ex.svgPos !== "resposta" ? svgHTML : ""}
@@ -668,7 +679,61 @@ function applyFilters() {
 }
 
 /* ======================= EVENT LISTENERS GLOBAIS ======================= */
-document.getElementById("courseSelect").addEventListener("change", (e) => loadCourse(e.target.value));
+/* ======================= SELETOR DE DISCIPLINAS POR PERÍODO ======================= */
+const coursePicker = document.getElementById("coursePicker");
+const coursePickerBtn = document.getElementById("coursePickerBtn");
+const coursePickerMenu = document.getElementById("coursePickerMenu");
+
+function setCoursePickerOpen(open) {
+  coursePicker.classList.toggle("open", open);
+  coursePickerBtn.setAttribute("aria-expanded", open ? "true" : "false");
+}
+
+function buildCoursePicker() {
+  const courses = Object.entries(window.COURSES_DATA || {});
+  const periodos = [...new Set(courses.map(([, c]) => c.periodo || 1))].sort((a, b) => b - a);
+  const periodoAtual = periodos[0];
+  const current = window.COURSES_DATA[currentCourseKey];
+
+  document.getElementById("coursePickerLabel").textContent = `${current.icon || "📐"} ${current.name}`;
+
+  const itemHTML = ([key, c]) => `
+    <button type="button" role="menuitem" class="course-item ${key === currentCourseKey ? "active" : ""}" data-course="${key}">
+      <span class="course-item-icon">${c.icon || "📐"}</span> ${c.name}
+    </button>`;
+
+  let html = "";
+  periodos.forEach(p => {
+    const list = courses.filter(([, c]) => (c.periodo || 1) === p);
+    if (p === periodoAtual) {
+      html += `<div class="course-period-label">${p}º Período (atual)</div>` + list.map(itemHTML).join("");
+    } else {
+      const containsCurrent = list.some(([key]) => key === currentCourseKey);
+      html += `
+        <details class="course-period" ${containsCurrent ? "open" : ""}>
+          <summary>📁 ${p}º Período <span class="course-period-count">${list.length}</span></summary>
+          <div class="course-period-items">${list.map(itemHTML).join("")}</div>
+        </details>`;
+    }
+  });
+  coursePickerMenu.innerHTML = html;
+}
+
+coursePickerBtn.addEventListener("click", (e) => {
+  e.stopPropagation();
+  setCoursePickerOpen(!coursePicker.classList.contains("open"));
+});
+
+coursePickerMenu.addEventListener("click", (e) => {
+  e.stopPropagation();
+  const item = e.target.closest(".course-item");
+  if (!item) return;
+  setCoursePickerOpen(false);
+  if (item.dataset.course !== currentCourseKey) loadCourse(item.dataset.course);
+});
+
+document.addEventListener("click", () => setCoursePickerOpen(false));
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") setCoursePickerOpen(false); });
 
 document.getElementById("btnToggleSequential").addEventListener("click", () => {
   isSequentialMode = !isSequentialMode;
