@@ -1060,7 +1060,8 @@ C2_add("limites", "Limites", "Confronto / Sanduíche (limite existe)", [
      C2_T`Separe em "algo que tende a 0" vezes "algo limitado":
       $$ \frac{3x^4y^6}{(x^2+y^2)^2} = 3y^6 \cdot \frac{x^4}{(x^2+y^2)^2}. $$
       Como \( x^2 \le x^2 + y^2 \), temos \( 0 \le \dfrac{x^4}{(x^2+y^2)^2} = \left(\dfrac{x^2}{x^2+y^2}\right)^2 \le 1 \). Logo
-      $$ 0 \le \frac{3x^4y^6}{(x^2+y^2)^2} \le 3y^6 \;\longrightarrow\; 0. $$`)},
+      $$ 0 \le \frac{3x^4y^6}{(x^2+y^2)^2} \le 3y^6 \;\longrightarrow\; 0. $$
+      Pelo confronto, o limite é 0.`)},
 ]);
 
 /* --------------------------- CONTINUIDADE --------------------------- */
