@@ -1264,3 +1264,163 @@ C2_add("diferenciabilidade", "Diferenciabilidade", "Critério das parciais cont�
       logo \( f_x(x,y) \to 0 = f_x(0,0) \).<br><br>
       <b>c)</b> Como \( f \) é simétrica (\( f(x,y) = f(y,x) \)), o mesmo vale para \( f_y \). Pelo Teorema 3, \( f \) é diferenciável em \( (0,0) \).`)},
 ]);
+const C2_SVG_LV36 = `<div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px;display:flex;flex-direction:column;align-items:center;">
+<svg viewBox="0 0 340 340" width="340" height="340" style="max-width:100%;height:auto;" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="c2arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#334155"/></marker></defs>
+  <line x1="34.0" y1="170.0" x2="316.0" y2="170.0" stroke="#334155" stroke-width="1.5" marker-end="url(#c2arrow)"/>
+  <line x1="170.0" y1="306.0" x2="170.0" y2="24.0" stroke="#334155" stroke-width="1.5" marker-end="url(#c2arrow)"/>
+  <text x="324.0" y="175.0" font-family="Times New Roman, serif" font-style="italic" font-size="18" fill="#0f172a" text-anchor="start">x</text>
+  <text x="166.0" y="18.0" font-family="Times New Roman, serif" font-style="italic" font-size="18" fill="#0f172a" text-anchor="start">y</text>
+  <path d="M 278.8,170.0 L 278.7,164.3 L 278.2,158.6 L 277.5,153.0 L 276.4,147.4 L 275.1,141.8 L 273.5,136.4 L 271.6,131.0 L 269.4,125.7 L 266.9,120.6 L 264.2,115.6 L 261.2,110.7 L 258.0,106.0 L 254.6,101.5 L 250.9,97.2 L 246.9,93.1 L 242.8,89.1 L 238.5,85.4 L 234.0,82.0 L 229.3,78.8 L 224.4,75.8 L 219.4,73.1 L 214.3,70.6 L 209.0,68.4 L 203.6,66.5 L 198.2,64.9 L 192.6,63.6 L 187.0,62.5 L 181.4,61.8 L 175.7,61.3 L 170.0,61.2 L 164.3,61.3 L 158.6,61.8 L 153.0,62.5 L 147.4,63.6 L 141.8,64.9 L 136.4,66.5 L 131.0,68.4 L 125.7,70.6 L 120.6,73.1 L 115.6,75.8 L 110.7,78.8 L 106.0,82.0 L 101.5,85.4 L 97.2,89.1 L 93.1,93.1 L 89.1,97.2 L 85.4,101.5 L 82.0,106.0 L 78.8,110.7 L 75.8,115.6 L 73.1,120.6 L 70.6,125.7 L 68.4,131.0 L 66.5,136.4 L 64.9,141.8 L 63.6,147.4 L 62.5,153.0 L 61.8,158.6 L 61.3,164.3 L 61.2,170.0 L 61.3,175.7 L 61.8,181.4 L 62.5,187.0 L 63.6,192.6 L 64.9,198.2 L 66.5,203.6 L 68.4,209.0 L 70.6,214.3 L 73.1,219.4 L 75.8,224.4 L 78.8,229.3 L 82.0,234.0 L 85.4,238.5 L 89.1,242.8 L 93.1,246.9 L 97.2,250.9 L 101.5,254.6 L 106.0,258.0 L 110.7,261.2 L 115.6,264.2 L 120.6,266.9 L 125.7,269.4 L 131.0,271.6 L 136.4,273.5 L 141.8,275.1 L 147.4,276.4 L 153.0,277.5 L 158.6,278.2 L 164.3,278.7 L 170.0,278.8 L 175.7,278.7 L 181.4,278.2 L 187.0,277.5 L 192.6,276.4 L 198.2,275.1 L 203.6,273.5 L 209.0,271.6 L 214.3,269.4 L 219.4,266.9 L 224.4,264.2 L 229.3,261.2 L 234.0,258.0 L 238.5,254.6 L 242.8,250.9 L 246.9,246.9 L 250.9,242.8 L 254.6,238.5 L 258.0,234.0 L 261.2,229.3 L 264.2,224.4 L 266.9,219.4 L 269.4,214.3 L 271.6,209.0 L 273.5,203.6 L 275.1,198.2 L 276.4,192.6 L 277.5,187.0 L 278.2,181.4 L 278.7,175.7 L 278.8,170.0" fill="none" stroke="#2563eb" stroke-width="2.6" stroke-linecap="round"/>
+  <text x="243.9" y="82.7" font-family="Times New Roman, serif" font-weight="bold" font-size="13" fill="#2563eb" text-anchor="start">c=0</text>
+  <path d="M 272.6,170.0 L 272.4,164.6 L 272.0,159.3 L 271.3,154.0 L 270.3,148.7 L 269.1,143.5 L 267.6,138.3 L 265.8,133.2 L 263.7,128.3 L 261.4,123.4 L 258.8,118.7 L 256.0,114.1 L 253.0,109.7 L 249.7,105.4 L 246.2,101.4 L 242.5,97.5 L 238.6,93.8 L 234.6,90.3 L 230.3,87.0 L 225.9,84.0 L 221.3,81.2 L 216.6,78.6 L 211.7,76.3 L 206.8,74.2 L 201.7,72.4 L 196.5,70.9 L 191.3,69.7 L 186.0,68.7 L 180.7,68.0 L 175.4,67.6 L 170.0,67.4 L 164.6,67.6 L 159.3,68.0 L 154.0,68.7 L 148.7,69.7 L 143.5,70.9 L 138.3,72.4 L 133.2,74.2 L 128.3,76.3 L 123.4,78.6 L 118.7,81.2 L 114.1,84.0 L 109.7,87.0 L 105.4,90.3 L 101.4,93.8 L 97.5,97.5 L 93.8,101.4 L 90.3,105.4 L 87.0,109.7 L 84.0,114.1 L 81.2,118.7 L 78.6,123.4 L 76.3,128.3 L 74.2,133.2 L 72.4,138.3 L 70.9,143.5 L 69.7,148.7 L 68.7,154.0 L 68.0,159.3 L 67.6,164.6 L 67.4,170.0 L 67.6,175.4 L 68.0,180.7 L 68.7,186.0 L 69.7,191.3 L 70.9,196.5 L 72.4,201.7 L 74.2,206.8 L 76.3,211.7 L 78.6,216.6 L 81.2,221.3 L 84.0,225.9 L 87.0,230.3 L 90.3,234.6 L 93.8,238.6 L 97.5,242.5 L 101.4,246.2 L 105.4,249.7 L 109.7,253.0 L 114.1,256.0 L 118.7,258.8 L 123.4,261.4 L 128.3,263.7 L 133.2,265.8 L 138.3,267.6 L 143.5,269.1 L 148.7,270.3 L 154.0,271.3 L 159.3,272.0 L 164.6,272.4 L 170.0,272.6 L 175.4,272.4 L 180.7,272.0 L 186.0,271.3 L 191.3,270.3 L 196.5,269.1 L 201.7,267.6 L 206.8,265.8 L 211.7,263.7 L 216.6,261.4 L 221.3,258.8 L 225.9,256.0 L 230.3,253.0 L 234.6,249.7 L 238.6,246.2 L 242.5,242.5 L 246.2,238.6 L 249.7,234.6 L 253.0,230.3 L 256.0,225.9 L 258.8,221.3 L 261.4,216.6 L 263.7,211.7 L 265.8,206.8 L 267.6,201.7 L 269.1,196.5 L 270.3,191.3 L 271.3,186.0 L 272.0,180.7 L 272.4,175.4 L 272.6,170.0" fill="none" stroke="#16a34a" stroke-width="2.6" stroke-linecap="round"/>
+  <text x="100.1" y="87.4" font-family="Times New Roman, serif" font-weight="bold" font-size="13" fill="#16a34a" text-anchor="end">c=2</text>
+  <path d="M 251.1,170.0 L 251.0,165.8 L 250.7,161.5 L 250.1,157.3 L 249.3,153.1 L 248.3,149.0 L 247.1,144.9 L 245.7,140.9 L 244.1,137.0 L 242.3,133.2 L 240.2,129.5 L 238.0,125.8 L 235.6,122.3 L 233.0,119.0 L 230.3,115.7 L 227.3,112.7 L 224.3,109.7 L 221.0,107.0 L 217.7,104.4 L 214.2,102.0 L 210.5,99.8 L 206.8,97.7 L 203.0,95.9 L 199.1,94.3 L 195.1,92.9 L 191.0,91.7 L 186.9,90.7 L 182.7,89.9 L 178.5,89.3 L 174.2,89.0 L 170.0,88.9 L 165.8,89.0 L 161.5,89.3 L 157.3,89.9 L 153.1,90.7 L 149.0,91.7 L 144.9,92.9 L 140.9,94.3 L 137.0,95.9 L 133.2,97.7 L 129.5,99.8 L 125.8,102.0 L 122.3,104.4 L 119.0,107.0 L 115.7,109.7 L 112.7,112.7 L 109.7,115.7 L 107.0,119.0 L 104.4,122.3 L 102.0,125.8 L 99.8,129.5 L 97.7,133.2 L 95.9,137.0 L 94.3,140.9 L 92.9,144.9 L 91.7,149.0 L 90.7,153.1 L 89.9,157.3 L 89.3,161.5 L 89.0,165.8 L 88.9,170.0 L 89.0,174.2 L 89.3,178.5 L 89.9,182.7 L 90.7,186.9 L 91.7,191.0 L 92.9,195.1 L 94.3,199.1 L 95.9,203.0 L 97.7,206.8 L 99.8,210.5 L 102.0,214.2 L 104.4,217.7 L 107.0,221.0 L 109.7,224.3 L 112.7,227.3 L 115.7,230.3 L 119.0,233.0 L 122.3,235.6 L 125.8,238.0 L 129.5,240.2 L 133.2,242.3 L 137.0,244.1 L 140.9,245.7 L 144.9,247.1 L 149.0,248.3 L 153.1,249.3 L 157.3,250.1 L 161.5,250.7 L 165.8,251.0 L 170.0,251.1 L 174.2,251.0 L 178.5,250.7 L 182.7,250.1 L 186.9,249.3 L 191.0,248.3 L 195.1,247.1 L 199.1,245.7 L 203.0,244.1 L 206.8,242.3 L 210.5,240.2 L 214.2,238.0 L 217.7,235.6 L 221.0,233.0 L 224.3,230.3 L 227.3,227.3 L 230.3,224.3 L 233.0,221.0 L 235.6,217.7 L 238.0,214.2 L 240.2,210.5 L 242.3,206.8 L 244.1,203.0 L 245.7,199.1 L 247.1,195.1 L 248.3,191.0 L 249.3,186.9 L 250.1,182.7 L 250.7,178.5 L 251.0,174.2 L 251.1,170.0" fill="none" stroke="#d97706" stroke-width="2.6" stroke-linecap="round"/>
+  <text x="113.9" y="246.1" font-family="Times New Roman, serif" font-weight="bold" font-size="13" fill="#d97706" text-anchor="end">c=4</text>
+  <path d="M 230.1,170.0 L 230.1,166.9 L 229.8,163.7 L 229.4,160.6 L 228.8,157.5 L 228.1,154.4 L 227.2,151.4 L 226.1,148.4 L 224.9,145.5 L 223.6,142.7 L 222.1,139.9 L 220.4,137.2 L 218.7,134.6 L 216.7,132.2 L 214.7,129.8 L 212.5,127.5 L 210.2,125.3 L 207.8,123.3 L 205.4,121.3 L 202.8,119.6 L 200.1,117.9 L 197.3,116.4 L 194.5,115.1 L 191.6,113.9 L 188.6,112.8 L 185.6,111.9 L 182.5,111.2 L 179.4,110.6 L 176.3,110.2 L 173.1,109.9 L 170.0,109.9 L 166.9,109.9 L 163.7,110.2 L 160.6,110.6 L 157.5,111.2 L 154.4,111.9 L 151.4,112.8 L 148.4,113.9 L 145.5,115.1 L 142.7,116.4 L 139.9,117.9 L 137.2,119.6 L 134.6,121.3 L 132.2,123.3 L 129.8,125.3 L 127.5,127.5 L 125.3,129.8 L 123.3,132.2 L 121.3,134.6 L 119.6,137.2 L 117.9,139.9 L 116.4,142.7 L 115.1,145.5 L 113.9,148.4 L 112.8,151.4 L 111.9,154.4 L 111.2,157.5 L 110.6,160.6 L 110.2,163.7 L 109.9,166.9 L 109.9,170.0 L 109.9,173.1 L 110.2,176.3 L 110.6,179.4 L 111.2,182.5 L 111.9,185.6 L 112.8,188.6 L 113.9,191.6 L 115.1,194.5 L 116.4,197.3 L 117.9,200.1 L 119.6,202.8 L 121.3,205.4 L 123.3,207.8 L 125.3,210.2 L 127.5,212.5 L 129.8,214.7 L 132.2,216.7 L 134.6,218.7 L 137.2,220.4 L 139.9,222.1 L 142.7,223.6 L 145.5,224.9 L 148.4,226.1 L 151.4,227.2 L 154.4,228.1 L 157.5,228.8 L 160.6,229.4 L 163.7,229.8 L 166.9,230.1 L 170.0,230.1 L 173.1,230.1 L 176.3,229.8 L 179.4,229.4 L 182.5,228.8 L 185.6,228.1 L 188.6,227.2 L 191.6,226.1 L 194.5,224.9 L 197.3,223.6 L 200.1,222.1 L 202.8,220.4 L 205.4,218.7 L 207.8,216.7 L 210.2,214.7 L 212.5,212.5 L 214.7,210.2 L 216.7,207.8 L 218.7,205.4 L 220.4,202.8 L 222.1,200.1 L 223.6,197.3 L 224.9,194.5 L 226.1,191.6 L 227.2,188.6 L 228.1,185.6 L 228.8,182.5 L 229.4,179.4 L 229.8,176.3 L 230.1,173.1 L 230.1,170.0" fill="none" stroke="#dc2626" stroke-width="2.6" stroke-linecap="round"/>
+  <text x="212.7" y="230.1" font-family="Times New Roman, serif" font-weight="bold" font-size="13" fill="#dc2626" text-anchor="start">c=5</text>
+  <circle cx="170.0" cy="170.0" r="4" fill="#334155"/>
+  <text x="176.0" y="186.0" font-family="Times New Roman, serif" font-weight="bold" font-size="13" fill="#334155" text-anchor="start">c=6</text>
+</svg><div style="font-family:sans-serif;font-size:13px;color:#475569;text-align:center;margin-top:6px;">Curvas de nível de √(36 − x² − y²): circunferências x² + y² = 36 − c², de raio √(36 − c²). Quanto maior c, menor o círculo; c = 6 é só a origem.</div></div>`;
+
+const C2_SVG_HEMI6 = `<div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px;display:flex;flex-direction:column;align-items:center;">
+<svg viewBox="0 0 420 320" width="420" height="320" style="max-width:100%;height:auto;" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="c2arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#334155"/></marker></defs>
+  <line x1="210.0" y1="225.0" x2="114.6" y2="276.0" stroke="#334155" stroke-width="1.6" marker-end="url(#c2arrow)"/>
+  <text x="97.3" y="288.6" font-family="Times New Roman, serif" font-style="italic" font-size="19" fill="#0f172a" text-anchor="start">x</text>
+  <line x1="210.0" y1="225.0" x2="353.4" y2="262.6" stroke="#334155" stroke-width="1.6" marker-end="url(#c2arrow)"/>
+  <text x="361.9" y="272.2" font-family="Times New Roman, serif" font-style="italic" font-size="19" fill="#0f172a" text-anchor="start">y</text>
+  <line x1="210.0" y1="225.0" x2="210.0" y2="57.9" stroke="#334155" stroke-width="1.6" marker-end="url(#c2arrow)"/>
+  <text x="205.0" y="49.9" font-family="Times New Roman, serif" font-style="italic" font-size="19" fill="#0f172a" text-anchor="start">z</text>
+  <path d="M 210.0,127.6 L 206.8,129.5 L 203.7,131.5 L 200.6,133.9 L 197.5,136.5 L 194.4,139.3 L 191.4,142.4 L 188.4,145.7 L 185.5,149.2 L 182.7,152.9 L 179.9,156.8 L 177.2,160.9 L 174.6,165.2 L 172.1,169.6 L 169.7,174.2 L 167.4,178.9 L 165.2,183.8 L 163.2,188.8 L 161.3,193.8 L 159.5,199.0 L 157.8,204.2 L 156.3,209.5 L 155.0,214.8 L 153.8,220.2 L 152.7,225.6 L 151.8,230.9 L 151.1,236.3 L 150.5,241.6 L 150.1,246.9 L 149.9,252.1 L 149.8,257.2" fill="none" stroke="#2563eb" stroke-width="1" opacity="0.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 210.0,127.6 L 209.5,129.8 L 209.0,132.3 L 208.6,135.0 L 208.1,137.9 L 207.6,141.1 L 207.2,144.5 L 206.7,148.2 L 206.3,152.0 L 205.8,156.0 L 205.4,160.3 L 205.0,164.7 L 204.6,169.3 L 204.2,174.0 L 203.9,178.9 L 203.5,183.9 L 203.2,189.0 L 202.9,194.2 L 202.6,199.5 L 202.3,204.8 L 202.1,210.3 L 201.8,215.7 L 201.6,221.2 L 201.5,226.7 L 201.3,232.2 L 201.2,237.7 L 201.0,243.1 L 201.0,248.5 L 200.9,253.8 L 200.9,259.0 L 200.8,264.2" fill="none" stroke="#2563eb" stroke-width="1" opacity="0.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 210.0,127.6 L 212.3,129.6 L 214.6,131.9 L 216.9,134.4 L 219.2,137.2 L 221.5,140.2 L 223.7,143.4 L 225.9,146.9 L 228.0,150.6 L 230.1,154.4 L 232.2,158.5 L 234.2,162.8 L 236.1,167.2 L 237.9,171.8 L 239.7,176.5 L 241.4,181.4 L 243.0,186.3 L 244.5,191.4 L 245.9,196.6 L 247.2,201.9 L 248.4,207.2 L 249.5,212.6 L 250.5,218.0 L 251.4,223.4 L 252.2,228.8 L 252.9,234.2 L 253.4,239.6 L 253.8,245.0 L 254.1,250.3 L 254.3,255.5 L 254.4,260.6" fill="none" stroke="#2563eb" stroke-width="1" opacity="0.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 210.0,127.6 L 214.5,129.0 L 219.0,130.5 L 223.5,132.4 L 227.9,134.5 L 232.3,136.8 L 236.6,139.4 L 240.8,142.2 L 245.0,145.2 L 249.0,148.5 L 253.0,152.0 L 256.8,155.6 L 260.6,159.5 L 264.1,163.5 L 267.6,167.7 L 270.8,172.1 L 273.9,176.6 L 276.8,181.3 L 279.6,186.0 L 282.1,190.9 L 284.5,195.9 L 286.6,200.9 L 288.6,206.0 L 290.3,211.2 L 291.8,216.4 L 293.1,221.6 L 294.1,226.8 L 295.0,232.1 L 295.5,237.3 L 295.9,242.4 L 296.0,247.6" fill="none" stroke="#2563eb" stroke-width="1" opacity="0.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 210.0,127.6 L 215.5,128.0 L 220.9,128.5 L 226.4,129.4 L 231.7,130.5 L 237.1,131.9 L 242.3,133.5 L 247.5,135.3 L 252.5,137.5 L 257.5,139.8 L 262.3,142.4 L 267.0,145.2 L 271.5,148.3 L 275.8,151.5 L 280.0,154.9 L 284.0,158.6 L 287.7,162.4 L 291.3,166.4 L 294.6,170.6 L 297.7,174.9 L 300.6,179.3 L 303.2,183.9 L 305.6,188.5 L 307.7,193.3 L 309.5,198.2 L 311.0,203.1 L 312.3,208.1 L 313.3,213.2 L 314.0,218.2 L 314.5,223.3 L 314.6,228.4" fill="none" stroke="#2563eb" stroke-width="1" opacity="0.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 210.0,127.6 L 215.0,126.9 L 219.9,126.4 L 224.9,126.2 L 229.8,126.3 L 234.6,126.7 L 239.4,127.3 L 244.1,128.2 L 248.7,129.3 L 253.2,130.7 L 257.6,132.4 L 261.8,134.3 L 265.9,136.5 L 269.9,138.9 L 273.7,141.5 L 277.3,144.4 L 280.7,147.5 L 284.0,150.8 L 287.0,154.3 L 289.8,158.0 L 292.4,161.9 L 294.8,166.0 L 296.9,170.2 L 298.8,174.6 L 300.5,179.1 L 301.9,183.7 L 303.1,188.5 L 304.0,193.4 L 304.6,198.3 L 305.0,203.3 L 305.2,208.4" fill="none" stroke="#2563eb" stroke-width="1" stroke-dasharray="4,4" opacity="0.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 210.0,127.6 L 213.2,126.1 L 216.3,124.8 L 219.4,123.8 L 222.5,123.1 L 225.6,122.6 L 228.6,122.5 L 231.6,122.6 L 234.5,123.0 L 237.3,123.6 L 240.1,124.6 L 242.8,125.8 L 245.4,127.3 L 247.9,129.1 L 250.3,131.1 L 252.6,133.4 L 254.8,135.9 L 256.8,138.7 L 258.7,141.7 L 260.5,145.0 L 262.2,148.4 L 263.7,152.1 L 265.0,156.0 L 266.2,160.0 L 267.3,164.3 L 268.2,168.7 L 268.9,173.2 L 269.5,177.9 L 269.9,182.8 L 270.1,187.7 L 270.2,192.8" fill="none" stroke="#2563eb" stroke-width="1" stroke-dasharray="4,4" opacity="0.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 210.0,127.6 L 210.5,125.7 L 211.0,124.1 L 211.4,122.7 L 211.9,121.6 L 212.4,120.8 L 212.8,120.3 L 213.3,120.1 L 213.7,120.1 L 214.2,120.5 L 214.6,121.1 L 215.0,122.0 L 215.4,123.2 L 215.8,124.7 L 216.1,126.4 L 216.5,128.5 L 216.8,130.7 L 217.1,133.3 L 217.4,136.1 L 217.7,139.1 L 217.9,142.4 L 218.2,145.9 L 218.4,149.6 L 218.5,153.5 L 218.7,157.6 L 218.8,162.0 L 219.0,166.4 L 219.0,171.1 L 219.1,175.9 L 219.1,180.8 L 219.2,185.8" fill="none" stroke="#2563eb" stroke-width="1" stroke-dasharray="4,4" opacity="0.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 210.0,127.6 L 207.7,125.9 L 205.4,124.5 L 203.1,123.3 L 200.8,122.4 L 198.5,121.7 L 196.3,121.4 L 194.1,121.3 L 192.0,121.6 L 189.9,122.1 L 187.8,122.9 L 185.8,123.9 L 183.9,125.3 L 182.1,126.9 L 180.3,128.8 L 178.6,131.0 L 177.0,133.4 L 175.5,136.0 L 174.1,138.9 L 172.8,142.1 L 171.6,145.5 L 170.5,149.0 L 169.5,152.8 L 168.6,156.8 L 167.8,161.0 L 167.1,165.4 L 166.6,169.9 L 166.2,174.6 L 165.9,179.4 L 165.7,184.3 L 165.6,189.4" fill="none" stroke="#2563eb" stroke-width="1" stroke-dasharray="4,4" opacity="0.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 210.0,127.6 L 205.5,126.6 L 201.0,125.8 L 196.5,125.3 L 192.1,125.1 L 187.7,125.1 L 183.4,125.4 L 179.2,126.0 L 175.0,126.9 L 171.0,128.0 L 167.0,129.4 L 163.2,131.1 L 159.4,133.0 L 155.9,135.1 L 152.4,137.6 L 149.2,140.2 L 146.1,143.1 L 143.2,146.2 L 140.4,149.5 L 137.9,153.1 L 135.5,156.8 L 133.4,160.7 L 131.4,164.8 L 129.7,169.0 L 128.2,173.5 L 126.9,178.0 L 125.9,182.7 L 125.0,187.5 L 124.5,192.4 L 124.1,197.4 L 124.0,202.4" fill="none" stroke="#2563eb" stroke-width="1" stroke-dasharray="4,4" opacity="0.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 210.0,127.6 L 204.5,127.6 L 199.1,127.8 L 193.6,128.3 L 188.3,129.1 L 182.9,130.1 L 177.7,131.4 L 172.5,132.9 L 167.5,134.7 L 162.5,136.7 L 157.7,139.0 L 153.0,141.5 L 148.5,144.2 L 144.2,147.2 L 140.0,150.4 L 136.0,153.7 L 132.3,157.3 L 128.7,161.1 L 125.4,165.0 L 122.3,169.1 L 119.4,173.4 L 116.8,177.7 L 114.4,182.3 L 112.3,186.9 L 110.5,191.7 L 109.0,196.5 L 107.7,201.4 L 106.7,206.4 L 106.0,211.4 L 105.5,216.5 L 105.4,221.6" fill="none" stroke="#2563eb" stroke-width="1" stroke-dasharray="4,4" opacity="0.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 210.0,127.6 L 205.0,128.6 L 200.1,129.9 L 195.1,131.4 L 190.2,133.2 L 185.4,135.3 L 180.6,137.5 L 175.9,140.1 L 171.3,142.8 L 166.8,145.8 L 162.4,149.0 L 158.2,152.4 L 154.1,156.0 L 150.1,159.8 L 146.3,163.8 L 142.7,167.9 L 139.3,172.2 L 136.0,176.7 L 133.0,181.2 L 130.2,185.9 L 127.6,190.7 L 125.2,195.6 L 123.1,200.6 L 121.2,205.6 L 119.5,210.7 L 118.1,215.9 L 116.9,221.0 L 116.0,226.2 L 115.4,231.4 L 115.0,236.5 L 114.8,241.6" fill="none" stroke="#2563eb" stroke-width="1" opacity="0.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 315.0,225.0 L 314.9,219.5 L 314.4,214.0 L 313.7,208.6 L 312.7,203.2 L 311.4,197.8 L 309.9,192.6 L 308.0,187.4 L 305.9,182.3 L 303.6,177.3 L 300.9,172.5 L 298.1,167.8 L 294.9,163.3 L 291.6,158.9 L 288.0,154.7 L 284.2,150.8 L 280.3,147.0 L 276.1,143.4 L 271.7,140.1 L 267.2,136.9 L 262.5,134.1 L 257.7,131.4 L 252.7,129.1 L 247.6,127.0 L 242.4,125.1 L 237.2,123.6 L 231.8,122.3 L 226.4,121.3 L 221.0,120.6 L 215.5,120.1 L 210.0,120.0 L 204.5,120.1 L 199.0,120.6 L 193.6,121.3 L 188.2,122.3 L 182.8,123.6 L 177.6,125.1 L 172.4,127.0 L 167.3,129.1 L 162.3,131.4 L 157.5,134.1 L 152.8,136.9 L 148.3,140.1 L 143.9,143.4 L 139.7,147.0 L 135.8,150.8 L 132.0,154.7 L 128.4,158.9 L 125.1,163.3 L 121.9,167.8 L 119.1,172.5 L 116.4,177.3 L 114.1,182.3 L 112.0,187.4 L 110.1,192.6 L 108.6,197.8 L 107.3,203.2 L 106.3,208.6 L 105.6,214.0 L 105.1,219.5 L 105.0,225.0" fill="none" stroke="#2563eb" stroke-width="2.6" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 105.0,225.0 L 105.1,227.1 L 105.6,229.1 L 106.3,231.2 L 107.3,233.2 L 108.6,235.2 L 110.1,237.2 L 112.0,239.1 L 114.1,241.0 L 116.4,242.9 L 119.1,244.7 L 121.9,246.4 L 125.1,248.1 L 128.4,249.8 L 132.0,251.3 L 135.8,252.8 L 139.7,254.2 L 143.9,255.6 L 148.3,256.8 L 152.8,258.0 L 157.5,259.1 L 162.3,260.0 L 167.3,260.9 L 172.4,261.7 L 177.6,262.4 L 182.8,263.0 L 188.2,263.5 L 193.6,263.8 L 199.0,264.1 L 204.5,264.3 L 210.0,264.3 L 215.5,264.3 L 221.0,264.1 L 226.4,263.8 L 231.8,263.5 L 237.2,263.0 L 242.4,262.4 L 247.6,261.7 L 252.7,260.9 L 257.7,260.0 L 262.5,259.1 L 267.2,258.0 L 271.7,256.8 L 276.1,255.6 L 280.3,254.2 L 284.2,252.8 L 288.0,251.3 L 291.6,249.8 L 294.9,248.1 L 298.1,246.4 L 300.9,244.7 L 303.6,242.9 L 305.9,241.0 L 308.0,239.1 L 309.9,237.2 L 311.4,235.2 L 312.7,233.2 L 313.7,231.2 L 314.4,229.1 L 314.9,227.1 L 315.0,225.0" fill="none" stroke="#2563eb" stroke-width="2.5" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 315.0,225.0 L 314.9,222.9 L 314.4,220.9 L 313.7,218.8 L 312.7,216.8 L 311.4,214.8 L 309.9,212.8 L 308.0,210.9 L 305.9,209.0 L 303.6,207.1 L 300.9,205.3 L 298.1,203.6 L 294.9,201.9 L 291.6,200.2 L 288.0,198.7 L 284.2,197.2 L 280.3,195.8 L 276.1,194.4 L 271.7,193.2 L 267.2,192.0 L 262.5,190.9 L 257.7,190.0 L 252.7,189.1 L 247.6,188.3 L 242.4,187.6 L 237.2,187.0 L 231.8,186.5 L 226.4,186.2 L 221.0,185.9 L 215.5,185.7 L 210.0,185.7 L 204.5,185.7 L 199.0,185.9 L 193.6,186.2 L 188.2,186.5 L 182.8,187.0 L 177.6,187.6 L 172.4,188.3 L 167.3,189.1 L 162.3,190.0 L 157.5,190.9 L 152.8,192.0 L 148.3,193.2 L 143.9,194.4 L 139.7,195.8 L 135.8,197.2 L 132.0,198.7 L 128.4,200.2 L 125.1,201.9 L 121.9,203.6 L 119.1,205.3 L 116.4,207.1 L 114.1,209.0 L 112.0,210.9 L 110.1,212.8 L 108.6,214.8 L 107.3,216.8 L 106.3,218.8 L 105.6,220.9 L 105.1,222.9 L 105.0,225.0" fill="none" stroke="#2563eb" stroke-width="1.75" stroke-dasharray="6,5" opacity="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="300.0" y="265.6" font-family="Times New Roman, serif" font-size="14" fill="#334155" text-anchor="start">6</text>
+  <text x="133.8" y="263.2" font-family="Times New Roman, serif" font-size="14" fill="#334155" text-anchor="start">6</text>
+</svg><div style="font-family:sans-serif;font-size:13px;color:#475569;text-align:center;margin-top:6px;">Gráfico de z = √(36 − x² − y²): hemisfério superior da esfera x² + y² + z² = 36 (raio 6).</div></div>`;
+
+/* =====================================================================
+   AULA 11/12 — Classe C¹, plano tangente e reta normal
+   Lista 2 · Ex. 5 foi acrescentado pelo professor em aula.
+   ===================================================================== */
+
+// Resolução-padrão de plano tangente + reta normal (todos os itens seguem a mesma receita)
+function C2_planoTg(o) {
+  return C2_res(
+    C2_T`<b>Plano tangente:</b> $$ ${o.plano} $$ <b>Reta normal:</b> $$ ${o.reta} $$`,
+    C2_T`<b>Fórmulas</b> (válidas porque \( f \) é diferenciável no ponto: ${o.porque}):
+     $$ z = f(x_0,y_0) + f_x(x_0,y_0)(x - x_0) + f_y(x_0,y_0)(y - y_0) $$
+     $$ (x,y,z) = (x_0, y_0, f(x_0,y_0)) + t\,\big(f_x(x_0,y_0),\ f_y(x_0,y_0),\ -1\big),\quad t \in \mathbb{R} $$
+     <b>1) Ponto:</b> ${o.p1}<br><br>
+     <b>2) Derivadas parciais:</b><br>${o.p2}<br><br>
+     <b>3) Plano tangente:</b> $$ ${o.p3} $$
+     <b>4) Reta normal</b> (passa pelo ponto, na direção do vetor normal \( (f_x, f_y, -1) \)): $$ ${o.reta} $$`);
+}
+
+C2_add("diferenciabilidade", "Diferenciabilidade", "Plano tangente e reta normal", [
+  {id:"PT-001", numero:20501, ref:"Lista 2 · Ex. 5a (acrescentado em aula 11/12)", origem:C2_ORIGEM, dificuldade:"Fácil", relevancia:"Alta",
+   enunciado:C2_T`Determine as equações do plano tangente e da reta normal ao gráfico da função dada no ponto dado: $$f(x,y) = 2x^2y \quad \text{em} \quad P = (1, 1, f(1,1)).$$`,
+   resposta:C2_planoTg({
+     porque: C2_T`é polinômio, logo de classe \( C^1 \)`,
+     plano: C2_T`z = 4x + 2y - 4 \quad (\text{ou } 4x + 2y - z = 4)`,
+     reta: C2_T`(x,y,z) = (1, 1, 2) + t\,(4,\ 2,\ -1),\ t \in \mathbb{R}`,
+     p1: C2_T`\( f(1,1) = 2\cdot 1^2\cdot 1 = 2 \), então \( P = (1,1,2) \).`,
+     p2: C2_T`\( f_x = 4xy \Rightarrow f_x(1,1) = 4 \)<br>\( f_y = 2x^2 \Rightarrow f_y(1,1) = 2 \)`,
+     p3: C2_T`z = 2 + 4(x - 1) + 2(y - 1) = 4x + 2y - 4`})},
+
+  {id:"PT-002", numero:20502, ref:"Lista 2 · Ex. 5b (acrescentado em aula 11/12)", origem:C2_ORIGEM, dificuldade:"Fácil", relevancia:"Alta",
+   enunciado:C2_T`Determine as equações do plano tangente e da reta normal ao gráfico da função dada no ponto dado: $$f(x,y) = x^2 + y^2 \quad \text{em} \quad (0, 1, f(0,1)).$$`,
+   resposta:C2_planoTg({
+     porque: C2_T`é polinômio, logo de classe \( C^1 \)`,
+     plano: C2_T`z = 2y - 1 \quad (\text{ou } 2y - z = 1)`,
+     reta: C2_T`(x,y,z) = (0, 1, 1) + t\,(0,\ 2,\ -1),\ t \in \mathbb{R}`,
+     p1: C2_T`\( f(0,1) = 0 + 1 = 1 \), então o ponto é \( (0,1,1) \).`,
+     p2: C2_T`\( f_x = 2x \Rightarrow f_x(0,1) = 0 \)<br>\( f_y = 2y \Rightarrow f_y(0,1) = 2 \)`,
+     p3: C2_T`z = 1 + 0\cdot(x - 0) + 2(y - 1) = 2y - 1`})
+     + C2_T`<p style="margin-top:10px"><i>Repare:</i> como \( f_x = 0 \) no ponto, o plano não depende de \( x \) (é paralelo ao eixo \( x \)) e a reta normal fica no plano \( x = 0 \).</p>`},
+
+  {id:"PT-003", numero:20503, ref:"Lista 2 · Ex. 5c (acrescentado em aula 11/12)", origem:C2_ORIGEM, dificuldade:"Fácil", relevancia:"Alta",
+   enunciado:C2_T`Determine as equações do plano tangente e da reta normal ao gráfico da função dada no ponto dado: $$f(x,y) = 3x^2y - xy \quad \text{em} \quad (1, -1, f(1,-1)).$$`,
+   resposta:C2_planoTg({
+     porque: C2_T`é polinômio, logo de classe \( C^1 \)`,
+     plano: C2_T`z = -5x + 2y + 5 \quad (\text{ou } 5x - 2y + z = 5)`,
+     reta: C2_T`(x,y,z) = (1, -1, -2) + t\,(-5,\ 2,\ -1),\ t \in \mathbb{R}`,
+     p1: C2_T`\( f(1,-1) = 3\cdot 1\cdot(-1) - 1\cdot(-1) = -3 + 1 = -2 \), então o ponto é \( (1,-1,-2) \).`,
+     p2: C2_T`\( f_x = 6xy - y \Rightarrow f_x(1,-1) = -6 + 1 = -5 \)<br>\( f_y = 3x^2 - x \Rightarrow f_y(1,-1) = 3 - 1 = 2 \)`,
+     p3: C2_T`z = -2 - 5(x - 1) + 2(y + 1) = -5x + 2y + 5`})
+     + C2_T`<p style="margin-top:10px"><i>Cuidado com o sinal:</i> \( y - y_0 = y - (-1) = y + 1 \).</p>`},
+
+  {id:"PT-004", numero:20504, ref:"Lista 2 · Ex. 5d (acrescentado em aula 11/12)", origem:C2_ORIGEM, dificuldade:"Médio", relevancia:"Alta",
+   enunciado:C2_T`Determine as equações do plano tangente e da reta normal ao gráfico da função dada no ponto dado: $$f(x,y) = x\,e^{x^2 - y^2} \quad \text{em} \quad (2, 2, f(2,2)).$$`,
+   resposta:C2_planoTg({
+     porque: C2_T`é produto de um polinômio por uma composta de exponencial com polinômio, logo de classe \( C^1 \)`,
+     plano: C2_T`z = 9x - 8y \quad (\text{ou } 9x - 8y - z = 0)`,
+     reta: C2_T`(x,y,z) = (2, 2, 2) + t\,(9,\ -8,\ -1),\ t \in \mathbb{R}`,
+     p1: C2_T`\( f(2,2) = 2\,e^{4 - 4} = 2e^0 = 2 \), então o ponto é \( (2,2,2) \).`,
+     p2: C2_T`\( f_x = e^{x^2-y^2} + x\cdot 2x\,e^{x^2-y^2} = (1 + 2x^2)\,e^{x^2-y^2} \Rightarrow f_x(2,2) = (1 + 8)\,e^0 = 9 \) (regra do produto)<br>
+       \( f_y = x\cdot(-2y)\,e^{x^2-y^2} = -2xy\,e^{x^2-y^2} \Rightarrow f_y(2,2) = -8 \) (\( x \) é constante)`,
+     p3: C2_T`z = 2 + 9(x - 2) - 8(y - 2) = 2 + 9x - 18 - 8y + 16 = 9x - 8y`})
+     + C2_T`<p style="margin-top:10px"><i>Repare:</i> o plano passa pela origem (termo independente zero). Conferência: \( 9\cdot 2 - 8\cdot 2 = 2 = f(2,2) \) ✓.</p>`},
+
+  {id:"PT-005", numero:36003, ref:"Aula 11/12 · Exemplo", origem:C2_AULA, dificuldade:"Fácil", relevancia:"Alta",
+   enunciado:C2_T`Seja \( f(x,y) = 3x^2y - x \). Determine as equações do plano tangente e da reta normal no ponto \( (1, 2, f(1,2)) \).`,
+   resposta:C2_planoTg({
+     porque: C2_T`é polinômio, logo de classe \( C^1 \)`,
+     plano: C2_T`z = 11x + 3y - 12 \quad (\text{ou } z - 11x - 3y = -12)`,
+     reta: C2_T`(x,y,z) = (1, 2, 5) + t\,(11,\ 3,\ -1),\ t \in \mathbb{R}`,
+     p1: C2_T`\( f(1,2) = 3\cdot 1\cdot 2 - 1 = 5 \), então o ponto é \( (1,2,5) \).`,
+     p2: C2_T`\( f_x = 6xy - 1 \Rightarrow f_x(1,2) = 12 - 1 = 11 \)<br>\( f_y = 3x^2 \Rightarrow f_y(1,2) = 3 \)`,
+     p3: C2_T`z = 5 + 11(x - 1) + 3(y - 2) = 11x + 3y - 12`})},
+]);
+
+C2_add("diferenciabilidade", "Diferenciabilidade", "Critério das parciais contínuas", [
+  {id:"DIF-C1-005", numero:36002, ref:"Aula 11/12 · Exemplo b (classe C¹)", origem:C2_AULA, dificuldade:"Fácil", relevancia:"Média",
+   enunciado:C2_T`Mostre que a função $$f(x,y) = xy^2 + \frac{y}{x^2 + y^2 + 1}$$ é de classe \( C^1 \) em todo \( \mathbb{R}^2 \) (e, portanto, diferenciável em \( \mathbb{R}^2 \)).`,
+   resposta:C2_res(
+     C2_T`\( f = f_1 + \dfrac{f_2}{f_3} \) com \( f_1, f_2, f_3 \) polinômios e \( f_3 \) nunca nula ⇒ \( f \) é \( C^1 \) em \( \mathbb{R}^2 \).`,
+     C2_T`<b>Definição:</b> \( f \) é de classe \( C^1 \) em \( D \) quando as derivadas parciais existem em cada ponto de \( D \) e são contínuas. E: <b>\( C^1 \) ⇒ diferenciável</b>.<br><br>
+      <b>Propriedades</b> (se \( f \) e \( g \) são \( C^1 \) no ponto): \( f + g \) e \( f\cdot g \) são \( C^1 \); se \( g \neq 0 \) no ponto, \( f/g \) é \( C^1 \). Polinômios são \( C^1 \).<br><br>
+      <b>Aplicando:</b> defina \( f_1 = xy^2 \), \( f_2 = y \), \( f_3 = x^2 + y^2 + 1 \), todos polinômios, logo \( C^1 \). Como \( f_3 \ge 1 \), ele não se anula em nenhum ponto. Então
+      $$ f = f_1 + \frac{f_2}{f_3} $$
+      é \( C^1 \) em todo \( \mathbb{R}^2 \), e portanto diferenciável em todo \( \mathbb{R}^2 \).`)},
+]);
+
+C2_add("dominio_graficos", "Domínio e Gráficos", "Curvas e superfícies de nível", [
+  {id:"NIV-006", numero:36001, ref:"Aula 11/12 · Exercício", origem:C2_AULA, dificuldade:"Fácil", relevancia:"Alta",
+   enunciado:C2_T`Seja a função \( f(x,y) = \sqrt{36 - x^2 - y^2} \).`,
+   itens:[
+     {id:"A", enunciado:C2_T`a) Determine o domínio de \( f \).`,
+      resposta:C2_res(
+        C2_T`$$ \operatorname{Dom}(f) = \{(x,y) \in \mathbb{R}^2 \;;\; x^2 + y^2 \le 36\} $$`,
+        C2_T`\( 36 - x^2 - y^2 \ge 0 \iff x^2 + y^2 \le 36 \): disco fechado de centro na origem e raio 6.`)},
+     {id:"B", enunciado:C2_T`b) Determine a imagem de \( f \).`,
+      resposta:C2_res(
+        C2_T`$$ \operatorname{Im}(f) = [0, 6] $$`,
+        C2_T`No domínio, \( 0 \le x^2 + y^2 \le 36 \), então \( 0 \le 36 - (x^2+y^2) \le 36 \) e \( 0 \le f \le 6 \). O valor 6 é atingido na origem e o 0 na circunferência de raio 6.`)},
+     {id:"C", enunciado:C2_T`c) Esboce as curvas de nível de \( f \).`,
+      resposta:C2_res(
+        C2_T`Para \( 0 \le c &lt; 6 \): circunferências \( x^2 + y^2 = 36 - c^2 \). Para \( c = 6 \): só a origem.`,
+        C2_T`\( \sqrt{36 - x^2 - y^2} = c \) só tem solução para \( c \in [0,6] \) (a imagem). Elevando ao quadrado (\( c \ge 0 \)):
+        $$ 36 - x^2 - y^2 = c^2 \iff x^2 + y^2 = 36 - c^2. $$
+        Exemplos: \( c = 0 \Rightarrow \) raio 6; \( c = 2 \Rightarrow \) raio \( \sqrt{32} \approx 5{,}7 \); \( c = 4 \Rightarrow \) raio \( \sqrt{20} \approx 4{,}5 \); \( c = 5 \Rightarrow \) raio \( \sqrt{11} \approx 3{,}3 \); \( c = 6 \Rightarrow \) só a origem.<br><br>
+        Os círculos ficam cada vez mais próximos perto da borda, porque o gráfico é mais íngreme ali.`,
+        C2_SVG_LV36)},
+     {id:"D", enunciado:C2_T`d) Esboce o gráfico de \( f \).`,
+      resposta:C2_res(
+        C2_T`O gráfico é o <b>hemisfério superior</b> da esfera de raio 6 centrada na origem.`,
+        C2_T`\( z = \sqrt{36 - x^2 - y^2},\ z \ge 0 \iff x^2 + y^2 + z^2 = 36,\ z \ge 0 \). As curvas de nível do item (c) são os cortes horizontais \( z = c \) dessa semiesfera.`,
+        C2_SVG_HEMI6)},
+   ]},
+]);
