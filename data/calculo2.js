@@ -283,7 +283,6 @@ function C2_res(final, passos, extra) {
   return html;
 }
 
-const C2_ORIGEM = "Lista Oficial";
 
 window.COURSES_DATA["calc2"] = {
   name: "Cálculo 2",
@@ -291,7 +290,8 @@ window.COURSES_DATA["calc2"] = {
   periodo: 2,
   defaultEtapa: "P1",
   originConfig: {
-    "Lista Oficial": { sequential: true }
+    "Lista 1": { sequential: true },
+    "Lista 2": { sequential: true }
   },
   sections: [
     { id: "dominio_graficos", title: "Domínio e Gráficos", etapa: "P1" },
@@ -304,7 +304,7 @@ window.COURSES_DATA["calc2"] = {
 
 /* ======================= DOMÍNIO E GRÁFICOS ======================= */
 {materia:"Domínio e Gráficos", subtopico:"Domínio de funções de duas variáveis", secId:"dominio_graficos", exercicios:[
-  {id:"DOM-001", numero:10101, ref:"Lista 1 · Ex. 1a", origem:C2_ORIGEM, dificuldade:"Fácil", relevancia:"Alta",
+  {id:"DOM-001", numero:10101, ref:"Lista 1 · Ex. 1a", origem:"Lista 1", dificuldade:"Fácil", relevancia:"Alta",
    enunciado:C2_T`Descreva o domínio da função: $$z = \sqrt{x + y - 4}$$`,
    resposta:C2_res(
      C2_T`$$ D = \{(x,y) \in \mathbb{R}^2 \;;\; x + y \ge 4\} $$`,
@@ -312,7 +312,7 @@ window.COURSES_DATA["calc2"] = {
       $$ x + y - 4 \ge 0 \iff y \ge 4 - x. $$
       Geometricamente, \( D \) é o <b>semiplano fechado</b> acima da reta \( x + y = 4 \), incluindo a própria reta.`)},
 
-  {id:"DOM-002", numero:10102, ref:"Lista 1 · Ex. 1b", origem:C2_ORIGEM, dificuldade:"Fácil", relevancia:"Alta",
+  {id:"DOM-002", numero:10102, ref:"Lista 1 · Ex. 1b", origem:"Lista 1", dificuldade:"Fácil", relevancia:"Alta",
    enunciado:C2_T`Descreva o domínio da função: $$z = \sqrt{y - 1 - x^2}$$`,
    resposta:C2_res(
      C2_T`$$ D = \{(x,y) \in \mathbb{R}^2 \;;\; y \ge 1 + x^2\} $$`,
@@ -320,7 +320,7 @@ window.COURSES_DATA["calc2"] = {
       $$ y - 1 - x^2 \ge 0 \iff y \ge x^2 + 1. $$
       \( D \) é a região <b>sobre e acima da parábola</b> \( y = x^2 + 1 \) (vértice em \( (0,1) \), concavidade para cima), incluindo a parábola.`)},
 
-  {id:"DOM-003", numero:10103, ref:"Lista 1 · Ex. 1c", origem:C2_ORIGEM, dificuldade:"Médio", relevancia:"Alta",
+  {id:"DOM-003", numero:10103, ref:"Lista 1 · Ex. 1c", origem:"Lista 1", dificuldade:"Médio", relevancia:"Alta",
    enunciado:C2_T`Descreva o domínio da função: $$z = \frac{5\ln(x + y)}{\sqrt{4 - x^2 - y^2}}$$`,
    resposta:C2_res(
      C2_T`$$ D = \{(x,y) \in \mathbb{R}^2 \;;\; x + y > 0 \ \text{ e } \ x^2 + y^2 < 4\} $$`,
@@ -333,7 +333,7 @@ window.COURSES_DATA["calc2"] = {
 ]},
 
 {materia:"Domínio e Gráficos", subtopico:"Esboço de superfícies e gráficos", secId:"dominio_graficos", exercicios:[
-  {id:"SUP-001", numero:10200, ref:"Lista 1 · Ex. 2", origem:C2_ORIGEM, dificuldade:"Médio", relevancia:"Média",
+  {id:"SUP-001", numero:10200, ref:"Lista 1 · Ex. 2", origem:"Lista 1", dificuldade:"Médio", relevancia:"Média",
    enunciado:C2_T`Considere a superfície \( S \), união de \( S_1 \) e \( S_2 \), onde \( S_1 \) tem equação \( x^2 + y^2 = 4 \), com \( 0 \le z \le 2 \), e \( S_2 \) é o gráfico da função \( z = \sqrt{x^2 + y^2} \) definida no conjunto
      $$ D = \{(x,y) \in \mathbb{R}^2 \;;\; 4 \le x^2 + y^2 \le 25\}. $$`,
    itens:[
@@ -355,7 +355,7 @@ window.COURSES_DATA["calc2"] = {
         C2_SVG_S)},
    ]},
 
-  {id:"SUP-002", numero:10300, ref:"Lista 1 · Ex. 3", origem:C2_ORIGEM, dificuldade:"Médio", relevancia:"Média",
+  {id:"SUP-002", numero:10300, ref:"Lista 1 · Ex. 3", origem:"Lista 1", dificuldade:"Médio", relevancia:"Média",
    enunciado:C2_T`Dada a função $$f(x,y) = \frac{1}{x^2 + y^2},$$ faça um esboço do gráfico da função.`,
    resposta:C2_res(
      C2_T`Superfície de revolução em torno do eixo \( z \), com \( z = \dfrac{1}{r^2} \): sobe sem limite perto da origem e se aproxima do plano \( xy \) longe dela.`,
@@ -368,14 +368,14 @@ window.COURSES_DATA["calc2"] = {
 
 /* ======================= LIMITES ======================= */
 {materia:"Limites", subtopico:"Substituição direta (função contínua no ponto)", secId:"limites", exercicios:[
-  {id:"LIM-DIR-001", numero:10401, ref:"Lista 1 · Ex. 4a", origem:C2_ORIGEM, dificuldade:"Fácil", relevancia:"Média",
+  {id:"LIM-DIR-001", numero:10401, ref:"Lista 1 · Ex. 4a", origem:"Lista 1", dificuldade:"Fácil", relevancia:"Média",
    enunciado:C2_T`Diga se o limite existe, justificando: $$\lim_{(x,y)\to(0,0)} \frac{e^x + e^y}{\cos(x) + \operatorname{sen}(y)}$$`,
    resposta:C2_res(
      C2_T`O limite existe e vale $$ 2 $$`,
      C2_T`Numerador e denominador são contínuos e o denominador no ponto vale \( \cos 0 + \operatorname{sen} 0 = 1 \neq 0 \). Logo o quociente é contínuo em \( (0,0) \) e basta substituir:
       $$ \frac{e^0 + e^0}{\cos 0 + \operatorname{sen} 0} = \frac{1 + 1}{1 + 0} = 2. $$`)},
 
-  {id:"LIM-DIR-002", numero:10402, ref:"Lista 1 · Ex. 4b", origem:C2_ORIGEM, dificuldade:"Fácil", relevancia:"Média",
+  {id:"LIM-DIR-002", numero:10402, ref:"Lista 1 · Ex. 4b", origem:"Lista 1", dificuldade:"Fácil", relevancia:"Média",
    enunciado:C2_T`Diga se o limite existe, justificando: $$\lim_{(x,y,z)\to(0,-1,0)} \frac{y^3 + xz^2}{x^2 + y^2 + z^2}$$`,
    resposta:C2_res(
      C2_T`O limite existe e vale $$ -1 $$`,
@@ -383,14 +383,14 @@ window.COURSES_DATA["calc2"] = {
       $$ \frac{(-1)^3 + 0 \cdot 0}{0 + 1 + 0} = -1. $$
       <i>Atenção:</i> o ponto não é a origem, então não há indeterminação — não é preciso testar caminhos.`)},
 
-  {id:"LIM-DIR-003", numero:10410, ref:"Lista 1 · Ex. 4j", origem:C2_ORIGEM, dificuldade:"Fácil", relevancia:"Média",
+  {id:"LIM-DIR-003", numero:10410, ref:"Lista 1 · Ex. 4j", origem:"Lista 1", dificuldade:"Fácil", relevancia:"Média",
    enunciado:C2_T`Diga se o limite existe, justificando: $$\lim_{(x,y)\to(0,0)} \frac{x + e^x}{x - e^y}$$`,
    resposta:C2_res(
      C2_T`O limite existe e vale $$ -1 $$`,
      C2_T`O denominador em \( (0,0) \) vale \( 0 - e^0 = -1 \neq 0 \), então a função é contínua no ponto:
       $$ \frac{0 + e^0}{0 - e^0} = \frac{1}{-1} = -1. $$`)},
 
-  {id:"LIM-DIR-004", numero:10411, ref:"Lista 1 · Ex. 4l", origem:C2_ORIGEM, dificuldade:"Fácil", relevancia:"Média",
+  {id:"LIM-DIR-004", numero:10411, ref:"Lista 1 · Ex. 4l", origem:"Lista 1", dificuldade:"Fácil", relevancia:"Média",
    enunciado:C2_T`Diga se o limite existe, justificando: $$\lim_{(x,y)\to(0,0)} \frac{2x + 5}{xy - 4}$$`,
    resposta:C2_res(
      C2_T`O limite existe e vale $$ -\frac{5}{4} $$`,
@@ -399,7 +399,7 @@ window.COURSES_DATA["calc2"] = {
 ]},
 
 {materia:"Limites", subtopico:"Teste dos caminhos (limite não existe)", secId:"limites", exercicios:[
-  {id:"LIM-CAM-001", numero:10403, ref:"Lista 1 · Ex. 4c", origem:C2_ORIGEM, dificuldade:"Médio", relevancia:"Alta",
+  {id:"LIM-CAM-001", numero:10403, ref:"Lista 1 · Ex. 4c", origem:"Lista 1", dificuldade:"Médio", relevancia:"Alta",
    enunciado:C2_T`Diga se o limite existe, justificando. Faça o teste por caminhos quando necessário. $$\lim_{(x,y)\to(0,0)} \frac{x^2 + y}{x^2 + y^2}$$`,
    resposta:C2_res(
      C2_T`O limite <span style="color:#dc2626">não existe</span>.`,
@@ -409,7 +409,7 @@ window.COURSES_DATA["calc2"] = {
       $$ \frac{y}{y^2} = \frac{1}{y} \;\longrightarrow\; \pm\infty. $$
       Dois caminhos dão resultados diferentes (um nem é finito), logo o limite não existe.`)},
 
-  {id:"LIM-CAM-002", numero:10404, ref:"Lista 1 · Ex. 4d", origem:C2_ORIGEM, dificuldade:"Médio", relevancia:"Alta",
+  {id:"LIM-CAM-002", numero:10404, ref:"Lista 1 · Ex. 4d", origem:"Lista 1", dificuldade:"Médio", relevancia:"Alta",
    enunciado:C2_T`Diga se o limite existe, justificando. Faça o teste por caminhos quando necessário. $$\lim_{(x,y,z)\to(0,0,0)} \frac{x^2 + y^2 - 2z^2}{x^2 + y^2 + 2z^2}$$`,
    resposta:C2_res(
      C2_T`O limite <span style="color:#dc2626">não existe</span>.`,
@@ -419,7 +419,7 @@ window.COURSES_DATA["calc2"] = {
       $$ \frac{-2z^2}{2z^2} = -1 \;\longrightarrow\; -1. $$
       Como \( 1 \neq -1 \), o limite não existe.`)},
 
-  {id:"LIM-CAM-003", numero:10405, ref:"Lista 1 · Ex. 4e", origem:C2_ORIGEM, dificuldade:"Médio", relevancia:"Alta",
+  {id:"LIM-CAM-003", numero:10405, ref:"Lista 1 · Ex. 4e", origem:"Lista 1", dificuldade:"Médio", relevancia:"Alta",
    enunciado:C2_T`Diga se o limite existe, justificando. Faça o teste por caminhos quando necessário. $$\lim_{(x,y,z)\to(0,0,0)} \frac{x^2y^2z^2}{x^6 + y^6 + z^6}$$`,
    resposta:C2_res(
      C2_T`O limite <span style="color:#dc2626">não existe</span>.`,
@@ -429,7 +429,7 @@ window.COURSES_DATA["calc2"] = {
       Como \( 0 \neq \tfrac{1}{3} \), o limite não existe.<br><br>
       <i>Dica:</i> numerador e denominador têm o mesmo grau (6) — sinal de que caminhos do tipo "todas as variáveis iguais" costumam dar um valor diferente de zero.`)},
 
-  {id:"LIM-CAM-004", numero:10412, ref:"Lista 1 · Ex. 4m", origem:C2_ORIGEM, dificuldade:"Fácil", relevancia:"Média",
+  {id:"LIM-CAM-004", numero:10412, ref:"Lista 1 · Ex. 4m", origem:"Lista 1", dificuldade:"Fácil", relevancia:"Média",
    enunciado:C2_T`Diga se o limite existe, justificando. Faça o teste por caminhos quando necessário. $$\lim_{(x,y)\to(0,0)} \frac{xy}{x^2y^2}$$`,
    resposta:C2_res(
      C2_T`O limite <span style="color:#dc2626">não existe</span> (a função é ilimitada perto da origem).`,
@@ -439,7 +439,7 @@ window.COURSES_DATA["calc2"] = {
       \( y = x \): \( \dfrac{1}{x^2} \to +\infty \);&nbsp;&nbsp; \( y = -x \): \( -\dfrac{1}{x^2} \to -\infty \).<br><br>
       Logo o limite não existe (nem mesmo como \( +\infty \) ou \( -\infty \)).`)},
 
-  {id:"LIM-CAM-005", numero:10413, ref:"Lista 1 · Ex. 4n", origem:C2_ORIGEM, dificuldade:"Fácil", relevancia:"Alta",
+  {id:"LIM-CAM-005", numero:10413, ref:"Lista 1 · Ex. 4n", origem:"Lista 1", dificuldade:"Fácil", relevancia:"Alta",
    enunciado:C2_T`Diga se o limite existe, justificando. Faça o teste por caminhos quando necessário. $$\lim_{(x,y)\to(0,0)} \frac{xy}{x^2 + y^2}$$`,
    resposta:C2_res(
      C2_T`O limite <span style="color:#dc2626">não existe</span>.`,
@@ -448,7 +448,7 @@ window.COURSES_DATA["calc2"] = {
       $$ \frac{x \cdot x}{x^2 + x^2} = \frac{1}{2} \;\longrightarrow\; \frac{1}{2}. $$
       Mais geralmente, em \( y = mx \): \( \dfrac{m}{1 + m^2} \), que depende de \( m \). Limite não existe.`)},
 
-  {id:"LIM-CAM-006", numero:10414, ref:"Lista 1 · Ex. 4o", origem:C2_ORIGEM, dificuldade:"Fácil", relevancia:"Média",
+  {id:"LIM-CAM-006", numero:10414, ref:"Lista 1 · Ex. 4o", origem:"Lista 1", dificuldade:"Fácil", relevancia:"Média",
    enunciado:C2_T`Diga se o limite existe, justificando. Faça o teste por caminhos quando necessário. $$\lim_{(x,y,z)\to(0,0,0)} \frac{3x^2}{x^2 + y^2 + z^2}$$`,
    resposta:C2_res(
      C2_T`O limite <span style="color:#dc2626">não existe</span>.`,
@@ -456,7 +456,7 @@ window.COURSES_DATA["calc2"] = {
       <b>Eixo \( y \)</b> (\( x = z = 0 \)): \( \dfrac{0}{y^2} = 0 \to 0 \).<br><br>
       Como \( 3 \neq 0 \), o limite não existe.`)},
 
-  {id:"LIM-CAM-007", numero:10415, ref:"Lista 1 · Ex. 4p", origem:C2_ORIGEM, dificuldade:"Médio", relevancia:"Média",
+  {id:"LIM-CAM-007", numero:10415, ref:"Lista 1 · Ex. 4p", origem:"Lista 1", dificuldade:"Médio", relevancia:"Média",
    enunciado:C2_T`Diga se o limite existe, justificando. Faça o teste por caminhos quando necessário. $$\lim_{(x,y,z)\to(0,0,0)} \frac{xyz}{x^3 + y^3 + z^3}$$`,
    resposta:C2_res(
      C2_T`O limite <span style="color:#dc2626">não existe</span>.`,
@@ -465,7 +465,7 @@ window.COURSES_DATA["calc2"] = {
       $$ \frac{t^3}{3t^3} = \frac{1}{3} \;\longrightarrow\; \frac{1}{3}. $$
       Valores diferentes ⇒ o limite não existe.`)},
 
-  {id:"LIM-CAM-008", numero:10416, ref:"Lista 1 · Ex. 4q", origem:C2_ORIGEM, dificuldade:"Médio", relevancia:"Média",
+  {id:"LIM-CAM-008", numero:10416, ref:"Lista 1 · Ex. 4q", origem:"Lista 1", dificuldade:"Médio", relevancia:"Média",
    enunciado:C2_T`Diga se o limite existe, justificando. Faça o teste por caminhos quando necessário. $$\lim_{(x,y,z)\to(0,0,0)} \frac{x^2y^5 + x^3y^4 - z^7}{x^7 + y^7 + z^7}$$`,
    resposta:C2_res(
      C2_T`O limite <span style="color:#dc2626">não existe</span>.`,
@@ -476,7 +476,7 @@ window.COURSES_DATA["calc2"] = {
 ]},
 
 {materia:"Limites", subtopico:"Confronto / Sanduíche (limite existe)", secId:"limites", exercicios:[
-  {id:"LIM-CONF-001", numero:10406, ref:"Lista 1 · Ex. 4f", origem:C2_ORIGEM, dificuldade:"Médio", relevancia:"Alta",
+  {id:"LIM-CONF-001", numero:10406, ref:"Lista 1 · Ex. 4f", origem:"Lista 1", dificuldade:"Médio", relevancia:"Alta",
    enunciado:C2_T`Diga se o limite existe, justificando. Faça o teste por caminhos quando necessário. $$\lim_{(x,y)\to(0,0)} \frac{x^2y^2}{x^2 + y^2}$$`,
    resposta:C2_res(
      C2_T`O limite existe e vale $$ 0 $$`,
@@ -485,7 +485,7 @@ window.COURSES_DATA["calc2"] = {
       $$ 0 \le \frac{x^2y^2}{x^2 + y^2} = x^2 \cdot \frac{y^2}{x^2 + y^2} \le x^2 \;\longrightarrow\; 0. $$
       Pelo confronto, o limite é 0.`)},
 
-  {id:"LIM-CONF-002", numero:10407, ref:"Lista 1 · Ex. 4g", origem:C2_ORIGEM, dificuldade:"Médio", relevancia:"Alta",
+  {id:"LIM-CONF-002", numero:10407, ref:"Lista 1 · Ex. 4g", origem:"Lista 1", dificuldade:"Médio", relevancia:"Alta",
    enunciado:C2_T`Diga se o limite existe, justificando. Faça o teste por caminhos quando necessário. $$\lim_{(x,y)\to(0,0)} \frac{xy}{\sqrt{x^2 + y^2}}$$`,
    resposta:C2_res(
      C2_T`O limite existe e vale $$ 0 $$`,
@@ -494,7 +494,7 @@ window.COURSES_DATA["calc2"] = {
       Pelo confronto, o módulo tende a 0, logo o limite é 0.<br><br>
       <i>Alternativa (polares):</i> \( x = r\cos\theta,\ y = r\operatorname{sen}\theta \) ⇒ \( \dfrac{r^2\cos\theta\operatorname{sen}\theta}{r} = r\cos\theta\operatorname{sen}\theta \), e \( |r\cos\theta\operatorname{sen}\theta| \le r \to 0 \).`)},
 
-  {id:"LIM-CONF-003", numero:10408, ref:"Lista 1 · Ex. 4h", origem:C2_ORIGEM, dificuldade:"Médio", relevancia:"Alta",
+  {id:"LIM-CONF-003", numero:10408, ref:"Lista 1 · Ex. 4h", origem:"Lista 1", dificuldade:"Médio", relevancia:"Alta",
    enunciado:C2_T`Diga se o limite existe, justificando. Faça o teste por caminhos quando necessário. $$\lim_{(x,y)\to(0,0)} \frac{2x^2y}{3x^2 + 3y^2}$$`,
    resposta:C2_res(
      C2_T`O limite existe e vale $$ 0 $$`,
@@ -502,7 +502,7 @@ window.COURSES_DATA["calc2"] = {
       $$ 0 \le \left| \frac{2x^2y}{3(x^2 + y^2)} \right| = \frac{2}{3}\,|y| \cdot \frac{x^2}{x^2 + y^2} \le \frac{2}{3}|y| \;\longrightarrow\; 0. $$
       Pelo confronto, o limite é 0.`)},
 
-  {id:"LIM-CONF-004", numero:10409, ref:"Lista 1 · Ex. 4i", origem:C2_ORIGEM, dificuldade:"Médio", relevancia:"Alta",
+  {id:"LIM-CONF-004", numero:10409, ref:"Lista 1 · Ex. 4i", origem:"Lista 1", dificuldade:"Médio", relevancia:"Alta",
    enunciado:C2_T`Diga se o limite existe, justificando. Faça o teste por caminhos quando necessário. $$\lim_{(x,y)\to(0,0)} \frac{x^3}{x^2 + y^2}$$`,
    resposta:C2_res(
      C2_T`O limite existe e vale $$ 0 $$`,
@@ -513,7 +513,7 @@ window.COURSES_DATA["calc2"] = {
 
 /* ======================= CONTINUIDADE ======================= */
 {materia:"Continuidade", subtopico:"Continuidade na origem", secId:"continuidade", exercicios:[
-  {id:"CONT-ORI-001", numero:10501, ref:"Lista 1 · Ex. 5a", origem:C2_ORIGEM, dificuldade:"Fácil", relevancia:"Média",
+  {id:"CONT-ORI-001", numero:10501, ref:"Lista 1 · Ex. 5a", origem:"Lista 1", dificuldade:"Fácil", relevancia:"Média",
    enunciado:C2_T`Verifique se a função é contínua em \( (0,0) \): $$f(x,y) = \frac{e^x + e^y}{\cos(x) + \operatorname{sen}(x)}$$`,
    resposta:C2_res(
      C2_T`<span style="color:#16a34a">É contínua</span> em \( (0,0) \).`,
@@ -521,7 +521,7 @@ window.COURSES_DATA["calc2"] = {
       $$ \lim_{(x,y)\to(0,0)} f(x,y) = \frac{1 + 1}{1} = 2 = f(0,0). $$
       <i>Repare:</i> aqui o denominador é \( \cos x + \operatorname{sen} x \) (só em \( x \)), diferente do Ex. 4a.`)},
 
-  {id:"CONT-ORI-002", numero:10502, ref:"Lista 1 · Ex. 5b", origem:C2_ORIGEM, dificuldade:"Médio", relevancia:"Alta",
+  {id:"CONT-ORI-002", numero:10502, ref:"Lista 1 · Ex. 5b", origem:"Lista 1", dificuldade:"Médio", relevancia:"Alta",
    enunciado:C2_T`Verifique a continuidade de \( f \) em \( (0,0,0) \):
      $$f(x,y,z) = \begin{cases} \dfrac{x^2 + y^2 - z^2}{x^2 + y^2 + z^2}, & (x,y,z) \neq (0,0,0) \\[2mm] 0, & (x,y,z) = (0,0,0) \end{cases}$$`,
    resposta:C2_res(
@@ -530,7 +530,7 @@ window.COURSES_DATA["calc2"] = {
       <b>Eixo \( x \):</b> \( \dfrac{x^2}{x^2} = 1 \to 1 \).&nbsp;&nbsp; <b>Eixo \( z \):</b> \( \dfrac{-z^2}{z^2} = -1 \to -1 \).<br><br>
       Os caminhos discordam, então o limite não existe e \( f \) é descontínua na origem.`)},
 
-  {id:"CONT-ORI-003", numero:10503, ref:"Lista 1 · Ex. 5c", origem:C2_ORIGEM, dificuldade:"Médio", relevancia:"Alta",
+  {id:"CONT-ORI-003", numero:10503, ref:"Lista 1 · Ex. 5c", origem:"Lista 1", dificuldade:"Médio", relevancia:"Alta",
    enunciado:C2_T`Verifique a continuidade de \( f \) em \( (0,0,0) \):
      $$f(x,y,z) = \begin{cases} \dfrac{x^2y^2z^2}{x^6 + y^6 + z^6}, & (x,y,z) \neq (0,0,0) \\[2mm] 0, & (x,y,z) = (0,0,0) \end{cases}$$`,
    resposta:C2_res(
@@ -539,7 +539,7 @@ window.COURSES_DATA["calc2"] = {
       $$ \frac{t^6}{3t^6} = \frac{1}{3}. $$
       Logo o limite na origem não existe (e, em particular, não é igual a \( f(0,0,0) = 0 \)).`)},
 
-  {id:"CONT-ORI-004", numero:10504, ref:"Lista 1 · Ex. 5d", origem:C2_ORIGEM, dificuldade:"Médio", relevancia:"Alta",
+  {id:"CONT-ORI-004", numero:10504, ref:"Lista 1 · Ex. 5d", origem:"Lista 1", dificuldade:"Médio", relevancia:"Alta",
    enunciado:C2_T`Verifique a continuidade de \( f \) em \( (0,0) \):
      $$f(x,y) = \begin{cases} \dfrac{xy}{|x| + |y|}, & (x,y) \neq (0,0) \\[2mm] 0, & (x,y) = (0,0) \end{cases}$$`,
    resposta:C2_res(
@@ -548,7 +548,7 @@ window.COURSES_DATA["calc2"] = {
       $$ 0 \le \left| \frac{xy}{|x| + |y|} \right| = |x| \cdot \frac{|y|}{|x|+|y|} \le |x| \;\longrightarrow\; 0. $$
       Pelo confronto, \( \lim_{(x,y)\to(0,0)} f(x,y) = 0 = f(0,0) \). Logo \( f \) é contínua na origem.`)},
 
-  {id:"CONT-ORI-005", numero:10505, ref:"Lista 1 · Ex. 5e", origem:C2_ORIGEM, dificuldade:"Médio", relevancia:"Alta",
+  {id:"CONT-ORI-005", numero:10505, ref:"Lista 1 · Ex. 5e", origem:"Lista 1", dificuldade:"Médio", relevancia:"Alta",
    enunciado:C2_T`Verifique a continuidade de \( f \) em \( (0,0) \):
      $$f(x,y) = \begin{cases} \dfrac{2x^2y}{3x^2 + 3y^2}, & (x,y) \neq (0,0) \\[2mm] 0, & (x,y) = (0,0) \end{cases}$$`,
    resposta:C2_res(
@@ -557,7 +557,7 @@ window.COURSES_DATA["calc2"] = {
       $$ \left| \frac{2x^2y}{3x^2 + 3y^2} \right| \le \frac{2}{3}|y| \;\longrightarrow\; 0. $$
       Então \( \lim f = 0 = f(0,0) \): contínua.`)},
 
-  {id:"CONT-ORI-006", numero:10506, ref:"Lista 1 · Ex. 5f", origem:C2_ORIGEM, dificuldade:"Médio", relevancia:"Alta",
+  {id:"CONT-ORI-006", numero:10506, ref:"Lista 1 · Ex. 5f", origem:"Lista 1", dificuldade:"Médio", relevancia:"Alta",
    enunciado:C2_T`Verifique a continuidade de \( f \) em \( (0,0) \):
      $$f(x,y) = \begin{cases} \dfrac{x^3}{x^2 + y^2}, & (x,y) \neq (0,0) \\[2mm] 0, & (x,y) = (0,0) \end{cases}$$`,
    resposta:C2_res(
@@ -568,7 +568,7 @@ window.COURSES_DATA["calc2"] = {
 ]},
 
 {materia:"Continuidade", subtopico:"Continuidade em um conjunto", secId:"continuidade", exercicios:[
-  {id:"CONT-CJ-001", numero:10600, ref:"Lista 1 · Ex. 6", origem:C2_ORIGEM, dificuldade:"Fácil", relevancia:"Média",
+  {id:"CONT-CJ-001", numero:10600, ref:"Lista 1 · Ex. 6", origem:"Lista 1", dificuldade:"Fácil", relevancia:"Média",
    enunciado:C2_T`A função $$h(x,y,z) = \frac{(x^2 + y^2 + z^2)^4 + \operatorname{sen}(z^2)}{x^2 + y^2 + z^2}$$ é contínua em \( \mathbb{R}^3 \setminus \{(0,0,0)\} \)?`,
    resposta:C2_res(
      C2_T`<span style="color:#16a34a">Sim</span>, é contínua em \( \mathbb{R}^3 \setminus \{(0,0,0)\} \).`,
@@ -577,7 +577,7 @@ window.COURSES_DATA["calc2"] = {
       Quociente de funções contínuas é contínuo onde o denominador é não nulo, ou seja, em \( \mathbb{R}^3 \setminus \{(0,0,0)\} \).<br><br>
       <i>Curiosidade:</i> não dá para estender \( h \) continuamente à origem: pelo eixo \( z \), \( h \approx \dfrac{\operatorname{sen}(z^2)}{z^2} \to 1 \), enquanto pelo eixo \( x \), \( h = x^6 \to 0 \).`)},
 
-  {id:"CONT-CJ-002", numero:10701, ref:"Lista 1 · Ex. 7a", origem:C2_ORIGEM, dificuldade:"Médio", relevancia:"Alta",
+  {id:"CONT-CJ-002", numero:10701, ref:"Lista 1 · Ex. 7a", origem:"Lista 1", dificuldade:"Médio", relevancia:"Alta",
    enunciado:C2_T`Determine o maior conjunto no qual a função é contínua: $$f(x,y,z) = \frac{\sqrt{y}}{x^2 - y^2 + z^2}$$`,
    resposta:C2_res(
      C2_T`$$ \{(x,y,z) \in \mathbb{R}^3 \;;\; y \ge 0 \ \text{ e } \ y^2 \neq x^2 + z^2\} $$`,
@@ -586,13 +586,13 @@ window.COURSES_DATA["calc2"] = {
       <b>Denominador:</b> \( x^2 - y^2 + z^2 \neq 0 \iff y^2 \neq x^2 + z^2 \).<br><br>
       Com \( y \ge 0 \), a condição \( y^2 = x^2 + z^2 \) equivale a \( y = \sqrt{x^2 + z^2} \): é um <b>cone</b> de eixo \( y \) (metade com \( y \ge 0 \)). Portanto o conjunto é o semiespaço \( y \ge 0 \) <b>menos</b> esse cone (a origem também fica de fora, pois está no cone).`)},
 
-  {id:"CONT-CJ-003", numero:10702, ref:"Lista 1 · Ex. 7b", origem:C2_ORIGEM, dificuldade:"Fácil", relevancia:"Média",
+  {id:"CONT-CJ-003", numero:10702, ref:"Lista 1 · Ex. 7b", origem:"Lista 1", dificuldade:"Fácil", relevancia:"Média",
    enunciado:C2_T`Determine o maior conjunto no qual a função é contínua: $$f(x,y,z) = \sqrt{x + y + z}$$`,
    resposta:C2_res(
      C2_T`$$ \{(x,y,z) \in \mathbb{R}^3 \;;\; x + y + z \ge 0\} $$`,
      C2_T`\( \sqrt{u} \) é contínua para \( u \ge 0 \) e \( u = x + y + z \) é polinômio. A composição é contínua onde está definida: o <b>semiespaço fechado</b> \( x + y + z \ge 0 \) (de um lado do plano \( x + y + z = 0 \), incluindo o plano).`)},
 
-  {id:"CONT-CJ-004", numero:10703, ref:"Lista 1 · Ex. 7c", origem:C2_ORIGEM, dificuldade:"Médio", relevancia:"Alta",
+  {id:"CONT-CJ-004", numero:10703, ref:"Lista 1 · Ex. 7c", origem:"Lista 1", dificuldade:"Médio", relevancia:"Alta",
    enunciado:C2_T`Determine o maior conjunto no qual a função é contínua:
      $$f(x,y) = \begin{cases} \dfrac{x^2y^3}{2x^2 + y^2}, & (x,y) \neq (0,0) \\[2mm] 1, & (x,y) = (0,0) \end{cases}$$`,
    resposta:C2_res(
@@ -602,7 +602,7 @@ window.COURSES_DATA["calc2"] = {
       $$ \left| \frac{x^2y^3}{2x^2 + y^2} \right| \le |y|^3 \;\longrightarrow\; 0. $$
       O limite existe e vale 0, mas \( f(0,0) = 1 \neq 0 \). Logo \( f \) <b>não</b> é contínua na origem (descontinuidade removível — bastaria definir \( f(0,0) = 0 \)).`)},
 
-  {id:"CONT-CJ-005", numero:10704, ref:"Lista 1 · Ex. 7d", origem:C2_ORIGEM, dificuldade:"Médio", relevancia:"Alta",
+  {id:"CONT-CJ-005", numero:10704, ref:"Lista 1 · Ex. 7d", origem:"Lista 1", dificuldade:"Médio", relevancia:"Alta",
    enunciado:C2_T`Determine o maior conjunto no qual a função é contínua:
      $$f(x,y) = \begin{cases} \dfrac{xy}{x^2 + xy + y^2}, & (x,y) \neq (0,0) \\[2mm] 0, & (x,y) = (0,0) \end{cases}$$`,
    resposta:C2_res(
@@ -617,20 +617,20 @@ window.COURSES_DATA["calc2"] = {
 
 /* ======================= DERIVADAS PARCIAIS ======================= */
 {materia:"Derivadas Parciais", subtopico:"Cálculo de derivadas parciais", secId:"derivadas_parciais", exercicios:[
-  {id:"DP-CALC-001", numero:20101, ref:"Lista 2 · Ex. 1a", origem:C2_ORIGEM, dificuldade:"Fácil", relevancia:"Alta",
+  {id:"DP-CALC-001", numero:20101, ref:"Lista 2 · Ex. 1a", origem:"Lista 2", dificuldade:"Fácil", relevancia:"Alta",
    enunciado:C2_T`Encontre as derivadas parciais: $$f(x,y) = \operatorname{sen}(x + 3y^2)$$`,
    resposta:C2_res(
      C2_T`$$ \frac{\partial f}{\partial x} = \cos(x + 3y^2), \qquad \frac{\partial f}{\partial y} = 6y\cos(x + 3y^2) $$`,
      C2_T`Regra da cadeia com \( u = x + 3y^2 \): \( u_x = 1 \) e \( u_y = 6y \). Como \( (\operatorname{sen} u)' = \cos u \):
       $$ f_x = \cos(u)\cdot 1, \qquad f_y = \cos(u)\cdot 6y. $$`)},
 
-  {id:"DP-CALC-002", numero:20102, ref:"Lista 2 · Ex. 1b", origem:C2_ORIGEM, dificuldade:"Fácil", relevancia:"Média",
+  {id:"DP-CALC-002", numero:20102, ref:"Lista 2 · Ex. 1b", origem:"Lista 2", dificuldade:"Fácil", relevancia:"Média",
    enunciado:C2_T`Encontre as derivadas parciais: $$f(x,y) = e^x + 9y^8$$`,
    resposta:C2_res(
      C2_T`$$ \frac{\partial f}{\partial x} = e^x, \qquad \frac{\partial f}{\partial y} = 72y^7 $$`,
      C2_T`Ao derivar em \( x \), o termo \( 9y^8 \) é constante (derivada 0); ao derivar em \( y \), \( e^x \) é constante. \( (9y^8)' = 9 \cdot 8\, y^7 = 72y^7 \).`)},
 
-  {id:"DP-CALC-003", numero:20103, ref:"Lista 2 · Ex. 1c", origem:C2_ORIGEM, dificuldade:"Fácil", relevancia:"Alta",
+  {id:"DP-CALC-003", numero:20103, ref:"Lista 2 · Ex. 1c", origem:"Lista 2", dificuldade:"Fácil", relevancia:"Alta",
    enunciado:C2_T`Encontre as derivadas parciais: $$f(x,y) = \ln(x^2 + xy)$$`,
    resposta:C2_res(
      C2_T`$$ \frac{\partial f}{\partial x} = \frac{2x + y}{x^2 + xy}, \qquad \frac{\partial f}{\partial y} = \frac{x}{x^2 + xy} = \frac{1}{x + y} $$`,
@@ -638,7 +638,7 @@ window.COURSES_DATA["calc2"] = {
       \( u_x = 2x + y \) e \( u_y = x \).<br><br>
       Simplificando \( f_y \): \( \dfrac{x}{x(x+y)} = \dfrac{1}{x+y} \) (válido no domínio, onde \( x \neq 0 \)).`)},
 
-  {id:"DP-CALC-004", numero:20104, ref:"Lista 2 · Ex. 1d", origem:C2_ORIGEM, dificuldade:"Fácil", relevancia:"Alta",
+  {id:"DP-CALC-004", numero:20104, ref:"Lista 2 · Ex. 1d", origem:"Lista 2", dificuldade:"Fácil", relevancia:"Alta",
    enunciado:C2_T`Encontre as derivadas parciais: $$f(x,y) = \frac{x^2 + y^4}{y^3}$$`,
    resposta:C2_res(
      C2_T`$$ \frac{\partial f}{\partial x} = \frac{2x}{y^3}, \qquad \frac{\partial f}{\partial y} = 1 - \frac{3x^2}{y^4} $$`,
@@ -647,7 +647,7 @@ window.COURSES_DATA["calc2"] = {
       \( f_x = 2x \, y^{-3} \).<br>
       \( f_y = x^2 \cdot (-3)y^{-4} + 1 = 1 - \dfrac{3x^2}{y^4} \).`)},
 
-  {id:"DP-CALC-005", numero:20105, ref:"Lista 2 · Ex. 1e", origem:C2_ORIGEM, dificuldade:"Difícil", relevancia:"Alta",
+  {id:"DP-CALC-005", numero:20105, ref:"Lista 2 · Ex. 1e", origem:"Lista 2", dificuldade:"Difícil", relevancia:"Alta",
    enunciado:C2_T`Encontre as derivadas parciais: $$f(x,y) = e^{2xy} + \operatorname{sen}\!\left(\frac{x^2 + y}{x^3y^3}\right)$$`,
    resposta:C2_res(
      C2_T`Com \( u = \dfrac{x^2+y}{x^3y^3} \):
@@ -660,7 +660,7 @@ window.COURSES_DATA["calc2"] = {
       $$ u_y = -3x^{-1}y^{-4} - 2x^{-3}y^{-3} = -\frac{3x^2 + 2y}{x^3y^4} $$
       Somando as duas partes obtemos o resultado.`)},
 
-  {id:"DP-CALC-006", numero:20106, ref:"Lista 2 · Ex. 1f", origem:C2_ORIGEM, dificuldade:"Difícil", relevancia:"Alta",
+  {id:"DP-CALC-006", numero:20106, ref:"Lista 2 · Ex. 1f", origem:"Lista 2", dificuldade:"Difícil", relevancia:"Alta",
    enunciado:C2_T`Encontre as derivadas parciais: $$f(x,y,z) = \frac{\operatorname{sen}(x + y + z)}{\cos(x - y - z)}$$`,
    resposta:C2_res(
      C2_T`$$ \frac{\partial f}{\partial x} = \frac{\cos(2y + 2z)}{\cos^2(x - y - z)}, \qquad \frac{\partial f}{\partial y} = \frac{\partial f}{\partial z} = \frac{\cos(2x)}{\cos^2(x - y - z)} $$`,
@@ -673,7 +673,7 @@ window.COURSES_DATA["calc2"] = {
       com \( A + B = 2x \). Em \( z \) as contas são idênticas às de \( y \), então \( f_z = f_y \).<br><br>
       <i>Sem usar as identidades de soma, a resposta "crua" do quociente também está correta.</i>`)},
 
-  {id:"DP-CALC-007", numero:20107, ref:"Lista 2 · Ex. 1g", origem:C2_ORIGEM, dificuldade:"Médio", relevancia:"Alta",
+  {id:"DP-CALC-007", numero:20107, ref:"Lista 2 · Ex. 1g", origem:"Lista 2", dificuldade:"Médio", relevancia:"Alta",
    enunciado:C2_T`Encontre as derivadas parciais: $$f(x,y) = \operatorname{sen}(\cos(\operatorname{sen}(x^3 + y^5)))$$`,
    resposta:C2_res(
      C2_T`Com \( w = x^3 + y^5 \):
@@ -683,13 +683,13 @@ window.COURSES_DATA["calc2"] = {
       $$ \underbrace{\cos(\cos(\operatorname{sen} w))}_{\text{derivada do sen externo}} \cdot \underbrace{\big(-\operatorname{sen}(\operatorname{sen} w)\big)}_{\text{derivada do cos}} \cdot \underbrace{\cos(w)}_{\text{derivada do sen interno}} \cdot w_x $$
       com \( w_x = 3x^2 \) e \( w_y = 5y^4 \).`)},
 
-  {id:"DP-CALC-008", numero:20108, ref:"Lista 2 · Ex. 1h", origem:C2_ORIGEM, dificuldade:"Fácil", relevancia:"Média",
+  {id:"DP-CALC-008", numero:20108, ref:"Lista 2 · Ex. 1h", origem:"Lista 2", dificuldade:"Fácil", relevancia:"Média",
    enunciado:C2_T`Encontre as derivadas parciais: $$f(x,y,z) = e^z + x - y$$`,
    resposta:C2_res(
      C2_T`$$ \frac{\partial f}{\partial x} = 1, \qquad \frac{\partial f}{\partial y} = -1, \qquad \frac{\partial f}{\partial z} = e^z $$`,
      C2_T`Cada termo depende de uma única variável, então em cada derivada parcial os outros termos são constantes.`)},
 
-  {id:"DP-CALC-009", numero:20109, ref:"Lista 2 · Ex. 1i", origem:C2_ORIGEM, dificuldade:"Difícil", relevancia:"Alta",
+  {id:"DP-CALC-009", numero:20109, ref:"Lista 2 · Ex. 1i", origem:"Lista 2", dificuldade:"Difícil", relevancia:"Alta",
    enunciado:C2_T`Encontre as derivadas parciais: $$f(x,y) = \frac{x + y}{\sqrt{y^2 - x^2}}$$`,
    resposta:C2_res(
      C2_T`$$ \frac{\partial f}{\partial x} = \frac{y\,(x + y)}{(y^2 - x^2)^{3/2}}, \qquad \frac{\partial f}{\partial y} = -\frac{x\,(x + y)}{(y^2 - x^2)^{3/2}} $$`,
@@ -703,7 +703,7 @@ window.COURSES_DATA["calc2"] = {
 ]},
 
 {materia:"Derivadas Parciais", subtopico:"Interpretação geométrica", secId:"derivadas_parciais", exercicios:[
-  {id:"DP-GEO-001", numero:20200, ref:"Lista 2 · Ex. 2", origem:C2_ORIGEM, dificuldade:"Fácil", relevancia:"Alta",
+  {id:"DP-GEO-001", numero:20200, ref:"Lista 2 · Ex. 2", origem:"Lista 2", dificuldade:"Fácil", relevancia:"Alta",
    enunciado:C2_T`O plano \( x = 1 \) apresenta intersecção com a superfície \( z = x^2 + y^2 \) (paraboloide) em uma parábola. Encontre o coeficiente angular da tangente à parábola em \( (1, 2, 5) \).`,
    resposta:C2_res(
      C2_T`Coeficiente angular $$ = \frac{\partial z}{\partial y}(1,2) = 4 $$`,
@@ -713,7 +713,7 @@ window.COURSES_DATA["calc2"] = {
 ]},
 
 {materia:"Derivadas Parciais", subtopico:"Derivadas parciais × continuidade", secId:"derivadas_parciais", exercicios:[
-  {id:"DP-CONT-001", numero:20300, ref:"Lista 2 · Ex. 3", origem:C2_ORIGEM, dificuldade:"Médio", relevancia:"Alta",
+  {id:"DP-CONT-001", numero:20300, ref:"Lista 2 · Ex. 3", origem:"Lista 2", dificuldade:"Médio", relevancia:"Alta",
    enunciado:C2_T`Seja $$f(x,y) = \begin{cases} 0, & xy \neq 0 \\ 1, & xy = 0 \end{cases}$$ (ou seja, \( f = 1 \) sobre os eixos coordenados e \( f = 0 \) fora deles).`,
    itens:[
      {id:"A", enunciado:C2_T`a) Encontre o limite de \( f \) quando \( (x,y) \) se aproxima de \( (0,0) \) ao longo da reta \( y = x \).`,
@@ -737,7 +737,7 @@ window.COURSES_DATA["calc2"] = {
 
 /* ======================= DIFERENCIABILIDADE ======================= */
 {materia:"Diferenciabilidade", subtopico:"Critério das parciais contínuas", secId:"diferenciabilidade", exercicios:[
-  {id:"DIF-C1-001", numero:20401, ref:"Lista 2 · Ex. 4a", origem:C2_ORIGEM, dificuldade:"Fácil", relevancia:"Alta",
+  {id:"DIF-C1-001", numero:20401, ref:"Lista 2 · Ex. 4a", origem:"Lista 2", dificuldade:"Fácil", relevancia:"Alta",
    enunciado:C2_T`Verifique se a função é diferenciável em \( (0,0) \): $$f(x,y) = xy$$`,
    resposta:C2_res(
      C2_T`<span style="color:#16a34a">É diferenciável</span> em \( (0,0) \).`,
@@ -746,13 +746,13 @@ window.COURSES_DATA["calc2"] = {
       $$ \lim_{(h,k)\to(0,0)} \frac{f(h,k) - 0 - 0\cdot h - 0\cdot k}{\sqrt{h^2 + k^2}} = \lim \frac{hk}{\sqrt{h^2 + k^2}} = 0, $$
       o que vale pelo Ex. 4g da Lista 1 (\( |hk|/\sqrt{h^2+k^2} \le |h| \)).`)},
 
-  {id:"DIF-C1-002", numero:20402, ref:"Lista 2 · Ex. 4b", origem:C2_ORIGEM, dificuldade:"Fácil", relevancia:"Alta",
+  {id:"DIF-C1-002", numero:20402, ref:"Lista 2 · Ex. 4b", origem:"Lista 2", dificuldade:"Fácil", relevancia:"Alta",
    enunciado:C2_T`Verifique se a função é diferenciável em \( (0,0) \): $$f(x,y) = x^3 + 4y^2$$`,
    resposta:C2_res(
      C2_T`<span style="color:#16a34a">É diferenciável</span> em \( (0,0) \).`,
      C2_T`\( f_x = 3x^2 \) e \( f_y = 8y \) são contínuas em \( \mathbb{R}^2 \) (polinômios) ⇒ \( f \) é \( C^1 \) e, portanto, diferenciável em todo ponto, em particular na origem.`)},
 
-  {id:"DIF-C1-003", numero:20403, ref:"Lista 2 · Ex. 4c", origem:C2_ORIGEM, dificuldade:"Fácil", relevancia:"Alta",
+  {id:"DIF-C1-003", numero:20403, ref:"Lista 2 · Ex. 4c", origem:"Lista 2", dificuldade:"Fácil", relevancia:"Alta",
    enunciado:C2_T`Verifique se a função é diferenciável em \( (0,0) \): $$f(x,y) = xy\cos(x + y)$$`,
    resposta:C2_res(
      C2_T`<span style="color:#16a34a">É diferenciável</span> em \( (0,0) \).`,
@@ -761,7 +761,7 @@ window.COURSES_DATA["calc2"] = {
 ]},
 
 {materia:"Diferenciabilidade", subtopico:"Pela definição e pelos teoremas", secId:"diferenciabilidade", exercicios:[
-  {id:"DIF-DEF-001", numero:20404, ref:"Lista 2 · Ex. 4d", origem:C2_ORIGEM, dificuldade:"Médio", relevancia:"Alta",
+  {id:"DIF-DEF-001", numero:20404, ref:"Lista 2 · Ex. 4d", origem:"Lista 2", dificuldade:"Médio", relevancia:"Alta",
    enunciado:C2_T`Verifique se a função é diferenciável em \( (0,0) \):
      $$f(x,y) = \begin{cases} \dfrac{xy}{x^2 + y^2}, & (x,y) \neq (0,0) \\[2mm] 0, & (x,y) = (0,0) \end{cases}$$`,
    resposta:C2_res(
@@ -770,7 +770,7 @@ window.COURSES_DATA["calc2"] = {
       Pelo Ex. 4n da Lista 1: no eixo \( x \) o limite é 0, mas em \( y = x \) a função vale \( \tfrac{1}{2} \). O limite não existe ⇒ \( f \) não é contínua ⇒ não é diferenciável.<br><br>
       <i>Observação:</i> as parciais existem: \( f(h,0) = 0 \Rightarrow f_x(0,0) = 0 \), e analogamente \( f_y(0,0) = 0 \). Existir parciais <b>não basta</b> para diferenciabilidade.`)},
 
-  {id:"DIF-DEF-002", numero:20405, ref:"Lista 2 · Ex. 4e", origem:C2_ORIGEM, dificuldade:"Médio", relevancia:"Alta",
+  {id:"DIF-DEF-002", numero:20405, ref:"Lista 2 · Ex. 4e", origem:"Lista 2", dificuldade:"Médio", relevancia:"Alta",
    enunciado:C2_T`Verifique se a função é diferenciável em \( (0,0) \): $$f(x,y) = x^{1/3}\cos y$$`,
    resposta:C2_res(
      C2_T`<span style="color:#dc2626">Não é diferenciável</span> em \( (0,0) \): \( \dfrac{\partial f}{\partial x}(0,0) \) não existe.`,
@@ -779,7 +779,7 @@ window.COURSES_DATA["calc2"] = {
       A parcial em \( x \) não existe (como número), logo \( f \) não é diferenciável na origem.<br><br>
       <i>Repare:</i> \( f \) é contínua na origem — continuidade também não basta.`)},
 
-  {id:"DIF-DEF-003", numero:20406, ref:"Lista 2 · Ex. 4f", origem:C2_ORIGEM, dificuldade:"Difícil", relevancia:"Alta",
+  {id:"DIF-DEF-003", numero:20406, ref:"Lista 2 · Ex. 4f", origem:"Lista 2", dificuldade:"Difícil", relevancia:"Alta",
    enunciado:C2_T`Verifique se a função é diferenciável em \( (0,0) \):
      $$f(x,y) = \begin{cases} \dfrac{x^2y^2}{x^2 + y^2}, & (x,y) \neq (0,0) \\[2mm] 0, & (x,y) = (0,0) \end{cases}$$`,
    resposta:C2_res(
@@ -792,7 +792,7 @@ window.COURSES_DATA["calc2"] = {
       $$ 0 \le \frac{h^2k^2}{(h^2+k^2)^{3/2}} \le \frac{(h^2+k^2)^2}{(h^2+k^2)^{3/2}} = \sqrt{h^2 + k^2} \;\longrightarrow\; 0. $$
       Pelo confronto, \( E \to 0 \): \( f \) é diferenciável na origem (com diferencial nula).`)},
 
-  {id:"DIF-DEF-004", numero:20407, ref:"Lista 2 · Ex. 4g", origem:C2_ORIGEM, dificuldade:"Difícil", relevancia:"Alta",
+  {id:"DIF-DEF-004", numero:20407, ref:"Lista 2 · Ex. 4g", origem:"Lista 2", dificuldade:"Difícil", relevancia:"Alta",
    enunciado:C2_T`Verifique se a função é diferenciável em \( (0,0) \):
      $$f(x,y) = \begin{cases} \dfrac{x^3}{x^2 + y^2}, & (x,y) \neq (0,0) \\[2mm] 0, & (x,y) = (0,0) \end{cases}$$`,
    resposta:C2_res(
@@ -1330,7 +1330,7 @@ function C2_planoTg(o) {
 }
 
 C2_add("diferenciabilidade", "Diferenciabilidade", "Plano tangente e reta normal", [
-  {id:"PT-001", numero:20501, ref:"Lista 2 · Ex. 5a (acrescentado em aula 11/12)", origem:C2_ORIGEM, dificuldade:"Fácil", relevancia:"Alta",
+  {id:"PT-001", numero:20501, ref:"Lista 2 · Ex. 5a (acrescentado em aula 11/12)", origem:"Lista 2", dificuldade:"Fácil", relevancia:"Alta",
    enunciado:C2_T`Determine as equações do plano tangente e da reta normal ao gráfico da função dada no ponto dado: $$f(x,y) = 2x^2y \quad \text{em} \quad P = (1, 1, f(1,1)).$$`,
    resposta:C2_planoTg({
      porque: C2_T`é polinômio, logo de classe \( C^1 \)`,
@@ -1340,7 +1340,7 @@ C2_add("diferenciabilidade", "Diferenciabilidade", "Plano tangente e reta normal
      p2: C2_T`\( f_x = 4xy \Rightarrow f_x(1,1) = 4 \)<br>\( f_y = 2x^2 \Rightarrow f_y(1,1) = 2 \)`,
      p3: C2_T`z = 2 + 4(x - 1) + 2(y - 1) = 4x + 2y - 4`})},
 
-  {id:"PT-002", numero:20502, ref:"Lista 2 · Ex. 5b (acrescentado em aula 11/12)", origem:C2_ORIGEM, dificuldade:"Fácil", relevancia:"Alta",
+  {id:"PT-002", numero:20502, ref:"Lista 2 · Ex. 5b (acrescentado em aula 11/12)", origem:"Lista 2", dificuldade:"Fácil", relevancia:"Alta",
    enunciado:C2_T`Determine as equações do plano tangente e da reta normal ao gráfico da função dada no ponto dado: $$f(x,y) = x^2 + y^2 \quad \text{em} \quad (0, 1, f(0,1)).$$`,
    resposta:C2_planoTg({
      porque: C2_T`é polinômio, logo de classe \( C^1 \)`,
@@ -1351,7 +1351,7 @@ C2_add("diferenciabilidade", "Diferenciabilidade", "Plano tangente e reta normal
      p3: C2_T`z = 1 + 0\cdot(x - 0) + 2(y - 1) = 2y - 1`})
      + C2_T`<p style="margin-top:10px"><i>Repare:</i> como \( f_x = 0 \) no ponto, o plano não depende de \( x \) (é paralelo ao eixo \( x \)) e a reta normal fica no plano \( x = 0 \).</p>`},
 
-  {id:"PT-003", numero:20503, ref:"Lista 2 · Ex. 5c (acrescentado em aula 11/12)", origem:C2_ORIGEM, dificuldade:"Fácil", relevancia:"Alta",
+  {id:"PT-003", numero:20503, ref:"Lista 2 · Ex. 5c (acrescentado em aula 11/12)", origem:"Lista 2", dificuldade:"Fácil", relevancia:"Alta",
    enunciado:C2_T`Determine as equações do plano tangente e da reta normal ao gráfico da função dada no ponto dado: $$f(x,y) = 3x^2y - xy \quad \text{em} \quad (1, -1, f(1,-1)).$$`,
    resposta:C2_planoTg({
      porque: C2_T`é polinômio, logo de classe \( C^1 \)`,
@@ -1362,7 +1362,7 @@ C2_add("diferenciabilidade", "Diferenciabilidade", "Plano tangente e reta normal
      p3: C2_T`z = -2 - 5(x - 1) + 2(y + 1) = -5x + 2y + 5`})
      + C2_T`<p style="margin-top:10px"><i>Cuidado com o sinal:</i> \( y - y_0 = y - (-1) = y + 1 \).</p>`},
 
-  {id:"PT-004", numero:20504, ref:"Lista 2 · Ex. 5d (acrescentado em aula 11/12)", origem:C2_ORIGEM, dificuldade:"Médio", relevancia:"Alta",
+  {id:"PT-004", numero:20504, ref:"Lista 2 · Ex. 5d (acrescentado em aula 11/12)", origem:"Lista 2", dificuldade:"Médio", relevancia:"Alta",
    enunciado:C2_T`Determine as equações do plano tangente e da reta normal ao gráfico da função dada no ponto dado: $$f(x,y) = x\,e^{x^2 - y^2} \quad \text{em} \quad (2, 2, f(2,2)).$$`,
    resposta:C2_planoTg({
      porque: C2_T`é produto de um polinômio por uma composta de exponencial com polinômio, logo de classe \( C^1 \)`,

@@ -56,7 +56,7 @@ function origemCategoria(origem){
 }
 function origCSSClass(origem){
   if(!origem) return "orig-ia";
-  if(origem.startsWith("Lista Oficial")) return "orig-prova";
+  if(origem.startsWith("Lista Oficial") || /^Lista \d/.test(origem)) return "orig-prova";
   if(origem.startsWith("Prova antiga") || origem === "Provas") return "orig-prova";
   if(origem.startsWith("Dado em aula") || origem.includes("revisão")) return "orig-aula";
   return "orig-ia";
@@ -198,6 +198,12 @@ document.querySelectorAll(".etapa-btn").forEach(btn => {
 /* INICIALIZA OS DROPDOWNS BASEADOS NAS SEÇÕES */
 function initFilters() {
   const origensDisponiveis = [...new Set(DATA.flatMap(g => g.exercicios.map(e => origemCategoria(e.origem))))];
+  // Se a matéria define originConfig, as origens seguem essa ordem (as demais vão para o fim)
+  const ordemOrigens = Object.keys((window.COURSES_DATA[currentCourseKey] || {}).originConfig || {});
+  if (ordemOrigens.length) {
+    const pos = o => { const i = ordemOrigens.indexOf(o); return i === -1 ? Infinity : i; };
+    origensDisponiveis.sort((a, b) => pos(a) - pos(b));
+  }
   const dificuldadesDisponiveis = ["Fácil","Médio","Difícil","Muito difícil"];
 
   selectedOrigens = new Set(origensDisponiveis);
