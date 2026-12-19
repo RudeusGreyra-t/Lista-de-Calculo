@@ -542,6 +542,9 @@ function buildContent() {
     });
   }
 
+  // Modo acompanhamento (tracker.js): adiciona os controles nos cards, se estiver ativo
+  if (window.Tracker) window.Tracker.onContentBuilt();
+
   // Aciona a re-renderização nativa do MathJax
   if (window.MathJax && window.MathJax.typesetPromise) {
       MathJax.typesetPromise().catch(function (err) {

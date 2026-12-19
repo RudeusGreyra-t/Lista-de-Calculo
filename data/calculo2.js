@@ -1424,3 +1424,227 @@ C2_add("dominio_graficos", "Domínio e Gráficos", "Curvas e superfícies de ní
         C2_SVG_HEMI6)},
    ]},
 ]);
+
+/* ======================= PRÉ-REQUISITOS: GRÁFICOS NO PLANO (Listas de IA) ======================= */
+const C2_SVG_GRA1 = `<div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px;display:flex;flex-direction:column;align-items:center;">
+<svg viewBox="0 0 320 360" width="320" height="360" style="max-width:100%;height:auto;" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="c2arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#334155"/></marker></defs>
+  <line x1="34.0" y1="263.4" x2="296.0" y2="263.4" stroke="#334155" stroke-width="1.5" marker-end="url(#c2arrow)"/>
+  <line x1="109.6" y1="326.0" x2="109.6" y2="24.0" stroke="#334155" stroke-width="1.5" marker-end="url(#c2arrow)"/>
+  <text x="304.0" y="268.4" font-family="Times New Roman, serif" font-style="italic" font-size="18" fill="#0f172a" text-anchor="start">x</text>
+  <text x="105.6" y="18.0" font-family="Times New Roman, serif" font-style="italic" font-size="18" fill="#0f172a" text-anchor="start">y</text>
+  <path d="M 79.4,46.5 L 248.2,326.0" fill="none" stroke="#2563eb" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="210.4" cy="263.4" r="4" fill="#dc2626"/>
+  <circle cx="109.6" cy="96.6" r="4" fill="#dc2626"/>
+  <text x="204.4" y="283.4" font-family="Times New Roman, serif" font-size="13" fill="#334155" text-anchor="end">(2, 0)</text>
+  <text x="99.6" y="88.6" font-family="Times New Roman, serif" font-size="13" fill="#334155" text-anchor="end">(0, 4)</text>
+  <text x="236.6" y="296.8" font-family="Times New Roman, serif" font-weight="bold" font-size="15" fill="#2563eb" text-anchor="start">y = −2x + 4</text>
+</svg><div style="font-family:sans-serif;font-size:13px;color:#475569;text-align:center;margin-top:6px;">Reta 2x + y = 4: basta ligar os pontos onde ela corta os eixos, (2, 0) e (0, 4).</div></div>`;
+
+const C2_SVG_GRA2 = `<div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px;display:flex;flex-direction:column;align-items:center;">
+<svg viewBox="0 0 340 360" width="340" height="360" style="max-width:100%;height:auto;" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="c2arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#334155"/></marker></defs>
+  <line x1="34.0" y1="187.0" x2="316.0" y2="187.0" stroke="#334155" stroke-width="1.5" marker-end="url(#c2arrow)"/>
+  <line x1="170.0" y1="326.0" x2="170.0" y2="24.0" stroke="#334155" stroke-width="1.5" marker-end="url(#c2arrow)"/>
+  <text x="324.0" y="192.0" font-family="Times New Roman, serif" font-style="italic" font-size="18" fill="#0f172a" text-anchor="start">x</text>
+  <text x="166.0" y="18.0" font-family="Times New Roman, serif" font-style="italic" font-size="18" fill="#0f172a" text-anchor="start">y</text>
+  <path d="M 49.5,30.9 L 51.5,39.5 L 53.4,47.9 L 55.4,56.2 L 57.3,64.3 L 59.3,72.3 L 61.2,80.2 L 63.1,87.9 L 65.1,95.5 L 67.0,102.9 L 69.0,110.2 L 70.9,117.4 L 72.9,124.4 L 74.8,131.3 L 76.7,138.0 L 78.7,144.6 L 80.6,151.1 L 82.6,157.4 L 84.5,163.6 L 86.5,169.6 L 88.4,175.6 L 90.3,181.3 L 92.3,187.0 L 94.2,192.4 L 96.2,197.8 L 98.1,203.0 L 100.1,208.1 L 102.0,213.0 L 103.9,217.8 L 105.9,222.5 L 107.8,227.0 L 109.8,231.4 L 111.7,235.6 L 113.7,239.7 L 115.6,243.7 L 117.5,247.5 L 119.5,251.2 L 121.4,254.7 L 123.4,258.1 L 125.3,261.4 L 127.3,264.5 L 129.2,267.5 L 131.1,270.4 L 133.1,273.1 L 135.0,275.7 L 137.0,278.1 L 138.9,280.4 L 140.9,282.5 L 142.8,284.6 L 144.7,286.4 L 146.7,288.2 L 148.6,289.8 L 150.6,291.2 L 152.5,292.6 L 154.5,293.7 L 156.4,294.8 L 158.3,295.7 L 160.3,296.5 L 162.2,297.1 L 164.2,297.6 L 166.1,297.9 L 168.1,298.1 L 170.0,298.2 L 171.9,298.1 L 173.9,297.9 L 175.8,297.6 L 177.8,297.1 L 179.7,296.5 L 181.7,295.7 L 183.6,294.8 L 185.5,293.7 L 187.5,292.6 L 189.4,291.2 L 191.4,289.8 L 193.3,288.2 L 195.3,286.4 L 197.2,284.6 L 199.1,282.5 L 201.1,280.4 L 203.0,278.1 L 205.0,275.7 L 206.9,273.1 L 208.9,270.4 L 210.8,267.5 L 212.7,264.5 L 214.7,261.4 L 216.6,258.1 L 218.6,254.7 L 220.5,251.2 L 222.5,247.5 L 224.4,243.7 L 226.3,239.7 L 228.3,235.6 L 230.2,231.4 L 232.2,227.0 L 234.1,222.5 L 236.1,217.8 L 238.0,213.0 L 239.9,208.1 L 241.9,203.0 L 243.8,197.8 L 245.8,192.4 L 247.7,187.0 L 249.7,181.3 L 251.6,175.6 L 253.5,169.6 L 255.5,163.6 L 257.4,157.4 L 259.4,151.1 L 261.3,144.6 L 263.3,138.0 L 265.2,131.3 L 267.1,124.4 L 269.1,117.4 L 271.0,110.2 L 273.0,102.9 L 274.9,95.5 L 276.9,87.9 L 278.8,80.2 L 280.7,72.3 L 282.7,64.3 L 284.6,56.2 L 286.6,47.9 L 288.5,39.5 L 290.5,30.9" fill="none" stroke="#2563eb" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="170.0" cy="298.2" r="4" fill="#dc2626"/>
+  <circle cx="92.3" cy="187.0" r="4" fill="#dc2626"/>
+  <circle cx="247.7" cy="187.0" r="4" fill="#dc2626"/>
+  <text x="178.0" y="316.2" font-family="Times New Roman, serif" font-size="13" fill="#334155" text-anchor="start">(0, −4)</text>
+  <text x="76.3" y="205.0" font-family="Times New Roman, serif" font-size="13" fill="#334155" text-anchor="middle">−2</text>
+  <text x="261.7" y="205.0" font-family="Times New Roman, serif" font-size="13" fill="#334155" text-anchor="middle">2</text>
+  <text x="267.4" y="150.8" font-family="Times New Roman, serif" font-weight="bold" font-size="15" fill="#2563eb" text-anchor="start">y = x² − 4</text>
+</svg><div style="font-family:sans-serif;font-size:13px;color:#475569;text-align:center;margin-top:6px;">Parábola y = x² − 4: a parábola y = x² descida 4 unidades. Vértice (0, −4), raízes x = ±2.</div></div>`;
+
+const C2_SVG_GRA3 = `<div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px;display:flex;flex-direction:column;align-items:center;">
+<svg viewBox="0 0 380 300" width="380" height="300" style="max-width:100%;height:auto;" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="c2arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#334155"/></marker></defs>
+  <line x1="34.0" y1="150.0" x2="356.0" y2="150.0" stroke="#334155" stroke-width="1.5" marker-end="url(#c2arrow)"/>
+  <line x1="106.0" y1="266.0" x2="106.0" y2="24.0" stroke="#334155" stroke-width="1.5" marker-end="url(#c2arrow)"/>
+  <text x="364.0" y="155.0" font-family="Times New Roman, serif" font-style="italic" font-size="18" fill="#0f172a" text-anchor="start">x</text>
+  <text x="102.0" y="18.0" font-family="Times New Roman, serif" font-style="italic" font-size="18" fill="#0f172a" text-anchor="start">y</text>
+  <path d="M 382.5,257.1 L 371.1,254.8 L 359.9,252.6 L 349.0,250.4 L 338.3,248.2 L 327.9,245.9 L 317.7,243.7 L 307.7,241.5 L 298.0,239.2 L 288.5,237.0 L 279.3,234.8 L 270.3,232.5 L 261.5,230.3 L 253.0,228.1 L 244.7,225.8 L 236.7,223.6 L 228.9,221.4 L 221.3,219.2 L 214.0,216.9 L 206.9,214.7 L 200.1,212.5 L 193.5,210.2 L 187.1,208.0 L 181.0,205.8 L 175.1,203.5 L 169.5,201.3 L 164.1,199.1 L 158.9,196.8 L 154.0,194.6 L 149.3,192.4 L 144.9,190.2 L 140.7,187.9 L 136.7,185.7 L 133.0,183.5 L 129.5,181.2 L 126.3,179.0 L 123.3,176.8 L 120.5,174.5 L 118.0,172.3 L 115.7,170.1 L 113.7,167.8 L 111.9,165.6 L 110.3,163.4 L 109.0,161.2 L 107.9,158.9 L 107.1,156.7 L 106.5,154.5 L 106.1,152.2 L 106.0,150.0 L 106.1,147.8 L 106.5,145.5 L 107.1,143.3 L 107.9,141.1 L 109.0,138.8 L 110.3,136.6 L 111.9,134.4 L 113.7,132.2 L 115.7,129.9 L 118.0,127.7 L 120.5,125.5 L 123.3,123.2 L 126.3,121.0 L 129.5,118.8 L 133.0,116.5 L 136.7,114.3 L 140.7,112.1 L 144.9,109.8 L 149.3,107.6 L 154.0,105.4 L 158.9,103.2 L 164.1,100.9 L 169.5,98.7 L 175.1,96.5 L 181.0,94.2 L 187.1,92.0 L 193.5,89.8 L 200.1,87.5 L 206.9,85.3 L 214.0,83.1 L 221.3,80.8 L 228.9,78.6 L 236.7,76.4 L 244.7,74.2 L 253.0,71.9 L 261.5,69.7 L 270.3,67.5 L 279.3,65.2 L 288.5,63.0 L 298.0,60.8 L 307.7,58.5 L 317.7,56.3 L 327.9,54.1 L 338.3,51.8 L 349.0,49.6 L 359.9,47.4 L 371.1,45.2 L 382.5,42.9" fill="none" stroke="#2563eb" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="106.0" cy="150.0" r="4" fill="#dc2626"/>
+  <text x="98.0" y="168.0" font-family="Times New Roman, serif" font-size="13" fill="#334155" text-anchor="end">(0, 0)</text>
+  <circle cx="154.0" cy="105.4" r="4" fill="#dc2626"/>
+  <text x="148.0" y="95.4" font-family="Times New Roman, serif" font-size="13" fill="#334155" text-anchor="end">(1, 1)</text>
+  <circle cx="154.0" cy="194.6" r="4" fill="#dc2626"/>
+  <text x="148.0" y="216.6" font-family="Times New Roman, serif" font-size="13" fill="#334155" text-anchor="end">(1, −1)</text>
+  <circle cx="298.0" cy="60.8" r="4" fill="#dc2626"/>
+  <text x="292.0" y="50.8" font-family="Times New Roman, serif" font-size="13" fill="#334155" text-anchor="end">(4, 2)</text>
+  <circle cx="298.0" cy="239.2" r="4" fill="#dc2626"/>
+  <text x="292.0" y="261.2" font-family="Times New Roman, serif" font-size="13" fill="#334155" text-anchor="end">(4, −2)</text>
+  <text x="307.6" y="127.7" font-family="Times New Roman, serif" font-weight="bold" font-size="15" fill="#2563eb" text-anchor="end">x = y²</text>
+</svg><div style="font-family:sans-serif;font-size:13px;color:#475569;text-align:center;margin-top:6px;">x = y²: parábola “deitada”, aberta para a direita (só existe para x ≥ 0).</div></div>`;
+
+const C2_SVG_GRA4 = `<div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px;display:flex;flex-direction:column;align-items:center;">
+<svg viewBox="0 0 380 330" width="380" height="330" style="max-width:100%;height:auto;" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="c2arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#334155"/></marker></defs>
+  <line x1="34.0" y1="165.0" x2="356.0" y2="165.0" stroke="#334155" stroke-width="1.5" marker-end="url(#c2arrow)"/>
+  <line x1="78.6" y1="296.0" x2="78.6" y2="24.0" stroke="#334155" stroke-width="1.5" marker-end="url(#c2arrow)"/>
+  <text x="364.0" y="170.0" font-family="Times New Roman, serif" font-style="italic" font-size="18" fill="#0f172a" text-anchor="start">x</text>
+  <text x="74.6" y="18.0" font-family="Times New Roman, serif" font-style="italic" font-size="18" fill="#0f172a" text-anchor="start">y</text>
+  <path d="M 301.4,165.0 L 301.3,160.4 L 300.9,155.9 L 300.3,151.3 L 299.5,146.8 L 298.4,142.4 L 297.1,138.0 L 295.5,133.7 L 293.7,129.5 L 291.7,125.4 L 289.5,121.3 L 287.0,117.4 L 284.4,113.7 L 281.6,110.0 L 278.5,106.6 L 275.3,103.2 L 271.9,100.1 L 268.4,97.1 L 264.7,94.3 L 260.8,91.8 L 256.9,89.4 L 252.8,87.2 L 248.5,85.2 L 244.2,83.5 L 239.8,81.9 L 235.4,80.6 L 230.8,79.6 L 226.2,78.7 L 221.6,78.1 L 217.0,77.8 L 212.3,77.7 L 207.6,77.8 L 203.0,78.1 L 198.3,78.7 L 193.8,79.6 L 189.2,80.6 L 184.7,81.9 L 180.3,83.5 L 176.0,85.2 L 171.8,87.2 L 167.7,89.4 L 163.7,91.8 L 159.9,94.3 L 156.2,97.1 L 152.6,100.1 L 149.3,103.2 L 146.0,106.6 L 143.0,110.0 L 140.2,113.7 L 137.5,117.4 L 135.1,121.3 L 132.9,125.4 L 130.8,129.5 L 129.1,133.7 L 127.5,138.0 L 126.2,142.4 L 125.1,146.8 L 124.2,151.3 L 123.6,155.9 L 123.3,160.4 L 123.1,165.0 L 123.3,169.6 L 123.6,174.1 L 124.2,178.7 L 125.1,183.2 L 126.2,187.6 L 127.5,192.0 L 129.1,196.3 L 130.8,200.5 L 132.9,204.6 L 135.1,208.7 L 137.5,212.6 L 140.2,216.3 L 143.0,220.0 L 146.0,223.4 L 149.3,226.8 L 152.6,229.9 L 156.2,232.9 L 159.9,235.7 L 163.7,238.2 L 167.7,240.6 L 171.8,242.8 L 176.0,244.8 L 180.3,246.5 L 184.7,248.1 L 189.2,249.4 L 193.8,250.4 L 198.3,251.3 L 203.0,251.9 L 207.6,252.2 L 212.3,252.3 L 217.0,252.2 L 221.6,251.9 L 226.2,251.3 L 230.8,250.4 L 235.4,249.4 L 239.8,248.1 L 244.2,246.5 L 248.5,244.8 L 252.8,242.8 L 256.9,240.6 L 260.8,238.2 L 264.7,235.7 L 268.4,232.9 L 271.9,229.9 L 275.3,226.8 L 278.5,223.4 L 281.6,220.0 L 284.4,216.3 L 287.0,212.6 L 289.5,208.7 L 291.7,204.6 L 293.7,200.5 L 295.5,196.3 L 297.1,192.0 L 298.4,187.6 L 299.5,183.2 L 300.3,178.7 L 300.9,174.1 L 301.3,169.6 L 301.4,165.0" fill="none" stroke="#2563eb" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="212.3" cy="165.0" r="4" fill="#dc2626"/>
+  <text x="212.3" y="185.0" font-family="Times New Roman, serif" font-size="13" fill="#334155" text-anchor="middle">centro (3, 0)</text>
+  <path d="M 212.3,165.0 L 269.6,98.1" fill="none" stroke="#d97706" stroke-width="1.8" stroke-dasharray="5,4" stroke-linecap="round"/>
+  <text x="247.5" y="132.2" font-family="Times New Roman, serif" font-weight="bold" font-size="15" fill="#d97706" text-anchor="start">r = 2</text>
+  <text x="115.1" y="183.0" font-family="Times New Roman, serif" font-size="13" fill="#334155" text-anchor="middle">1</text>
+  <text x="311.4" y="183.0" font-family="Times New Roman, serif" font-size="13" fill="#334155" text-anchor="middle">5</text>
+</svg><div style="font-family:sans-serif;font-size:13px;color:#475569;text-align:center;margin-top:6px;">x² + y² − 6x + 5 = 0 ⟺ (x − 3)² + y² = 4: circunferência de centro (3, 0) e raio 2.</div></div>`;
+
+const C2_SVG_GRA5 = `<div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px;display:flex;flex-direction:column;align-items:center;">
+<svg viewBox="0 0 400 310" width="400" height="310" style="max-width:100%;height:auto;" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="c2arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#334155"/></marker></defs>
+  <line x1="34.0" y1="155.0" x2="376.0" y2="155.0" stroke="#334155" stroke-width="1.5" marker-end="url(#c2arrow)"/>
+  <line x1="200.0" y1="276.0" x2="200.0" y2="24.0" stroke="#334155" stroke-width="1.5" marker-end="url(#c2arrow)"/>
+  <text x="384.0" y="160.0" font-family="Times New Roman, serif" font-style="italic" font-size="18" fill="#0f172a" text-anchor="start">x</text>
+  <text x="196.0" y="18.0" font-family="Times New Roman, serif" font-style="italic" font-size="18" fill="#0f172a" text-anchor="start">y</text>
+  <path d="M 318.6,155.0 L 318.4,150.8 L 317.9,146.6 L 317.1,142.4 L 316.0,138.2 L 314.5,134.1 L 312.8,130.1 L 310.7,126.1 L 308.3,122.2 L 305.6,118.4 L 302.7,114.7 L 299.4,111.1 L 295.9,107.6 L 292.1,104.2 L 288.1,101.0 L 283.8,98.0 L 279.3,95.1 L 274.6,92.3 L 269.7,89.7 L 264.6,87.3 L 259.3,85.1 L 253.8,83.1 L 248.2,81.3 L 242.5,79.7 L 236.6,78.3 L 230.7,77.1 L 224.7,76.1 L 218.5,75.3 L 212.4,74.8 L 206.2,74.4 L 200.0,74.3 L 193.8,74.4 L 187.6,74.8 L 181.5,75.3 L 175.3,76.1 L 169.3,77.1 L 163.4,78.3 L 157.5,79.7 L 151.8,81.3 L 146.2,83.1 L 140.7,85.1 L 135.4,87.3 L 130.3,89.7 L 125.4,92.3 L 120.7,95.1 L 116.2,98.0 L 111.9,101.0 L 107.9,104.2 L 104.1,107.6 L 100.6,111.1 L 97.3,114.7 L 94.4,118.4 L 91.7,122.2 L 89.3,126.1 L 87.2,130.1 L 85.5,134.1 L 84.0,138.2 L 82.9,142.4 L 82.1,146.6 L 81.6,150.8 L 81.4,155.0 L 81.6,159.2 L 82.1,163.4 L 82.9,167.6 L 84.0,171.8 L 85.5,175.9 L 87.2,179.9 L 89.3,183.9 L 91.7,187.8 L 94.4,191.6 L 97.3,195.3 L 100.6,198.9 L 104.1,202.4 L 107.9,205.8 L 111.9,209.0 L 116.2,212.0 L 120.7,214.9 L 125.4,217.7 L 130.3,220.3 L 135.4,222.7 L 140.7,224.9 L 146.2,226.9 L 151.8,228.7 L 157.5,230.3 L 163.4,231.7 L 169.3,232.9 L 175.3,233.9 L 181.5,234.7 L 187.6,235.2 L 193.8,235.6 L 200.0,235.7 L 206.2,235.6 L 212.4,235.2 L 218.5,234.7 L 224.7,233.9 L 230.7,232.9 L 236.6,231.7 L 242.5,230.3 L 248.2,228.7 L 253.8,226.9 L 259.3,224.9 L 264.6,222.7 L 269.7,220.3 L 274.6,217.7 L 279.3,214.9 L 283.8,212.0 L 288.1,209.0 L 292.1,205.8 L 295.9,202.4 L 299.4,198.9 L 302.7,195.3 L 305.6,191.6 L 308.3,187.8 L 310.7,183.9 L 312.8,179.9 L 314.5,175.9 L 316.0,171.8 L 317.1,167.6 L 317.9,163.4 L 318.4,159.2 L 318.6,155.0" fill="none" stroke="#2563eb" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="318.6" cy="155.0" r="4" fill="#dc2626"/>
+  <text x="328.6" y="173.0" font-family="Times New Roman, serif" font-size="13" fill="#334155" text-anchor="middle">3</text>
+  <circle cx="81.4" cy="155.0" r="4" fill="#dc2626"/>
+  <text x="69.4" y="173.0" font-family="Times New Roman, serif" font-size="13" fill="#334155" text-anchor="middle">−3</text>
+  <circle cx="200.0" cy="74.3" r="4" fill="#dc2626"/>
+  <text x="210.0" y="68.3" font-family="Times New Roman, serif" font-size="13" fill="#334155" text-anchor="middle">2</text>
+  <circle cx="200.0" cy="235.7" r="4" fill="#dc2626"/>
+  <text x="212.0" y="253.7" font-family="Times New Roman, serif" font-size="13" fill="#334155" text-anchor="middle">−2</text>
+  <text x="295.0" y="84.5" font-family="Times New Roman, serif" font-weight="bold" font-size="15" fill="#2563eb" text-anchor="start">x²/9 + y²/4 = 1</text>
+</svg><div style="font-family:sans-serif;font-size:13px;color:#475569;text-align:center;margin-top:6px;">Elipse x²/9 + y²/4 = 1: corta o eixo x em ±3 e o eixo y em ±2.</div></div>`;
+
+const C2_SVG_GRA6 = `<div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px;display:flex;flex-direction:column;align-items:center;">
+<svg viewBox="0 0 340 340" width="340" height="340" style="max-width:100%;height:auto;" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="c2arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#334155"/></marker></defs>
+  <line x1="34.0" y1="170.0" x2="316.0" y2="170.0" stroke="#334155" stroke-width="1.5" marker-end="url(#c2arrow)"/>
+  <line x1="170.0" y1="306.0" x2="170.0" y2="24.0" stroke="#334155" stroke-width="1.5" marker-end="url(#c2arrow)"/>
+  <text x="324.0" y="175.0" font-family="Times New Roman, serif" font-style="italic" font-size="18" fill="#0f172a" text-anchor="start">x</text>
+  <text x="166.0" y="18.0" font-family="Times New Roman, serif" font-style="italic" font-size="18" fill="#0f172a" text-anchor="start">y</text>
+  <path d="M 40.8,299.2 L 299.2,40.8" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6,5" stroke-linecap="round"/>
+  <path d="M 40.8,40.8 L 299.2,299.2" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6,5" stroke-linecap="round"/>
+  <path d="M 304.2,299.9 L 297.9,293.3 L 291.9,287.1 L 286.2,281.1 L 280.8,275.4 L 275.7,270.0 L 270.8,264.9 L 266.2,260.0 L 261.8,255.3 L 257.6,250.8 L 253.7,246.5 L 250.0,242.4 L 246.5,238.5 L 243.1,234.7 L 240.0,231.2 L 237.0,227.7 L 234.2,224.5 L 231.6,221.3 L 229.1,218.3 L 226.7,215.4 L 224.5,212.6 L 222.5,210.0 L 220.5,207.4 L 218.7,204.9 L 217.0,202.5 L 215.5,200.2 L 214.0,198.0 L 212.7,195.8 L 211.4,193.7 L 210.3,191.6 L 209.3,189.7 L 208.3,187.7 L 207.5,185.8 L 206.8,184.0 L 206.1,182.1 L 205.5,180.4 L 205.1,178.6 L 204.7,176.8 L 204.4,175.1 L 204.2,173.4 L 204.0,171.7 L 204.0,170.0 L 204.0,168.3 L 204.2,166.6 L 204.4,164.9 L 204.7,163.2 L 205.1,161.4 L 205.5,159.6 L 206.1,157.9 L 206.8,156.0 L 207.5,154.2 L 208.3,152.3 L 209.3,150.3 L 210.3,148.4 L 211.4,146.3 L 212.7,144.2 L 214.0,142.0 L 215.5,139.8 L 217.0,137.5 L 218.7,135.1 L 220.5,132.6 L 222.5,130.0 L 224.5,127.4 L 226.7,124.6 L 229.1,121.7 L 231.6,118.7 L 234.2,115.5 L 237.0,112.3 L 240.0,108.8 L 243.1,105.3 L 246.5,101.5 L 250.0,97.6 L 253.7,93.5 L 257.6,89.2 L 261.8,84.7 L 266.2,80.0 L 270.8,75.1 L 275.7,70.0 L 280.8,64.6 L 286.2,58.9 L 291.9,52.9 L 297.9,46.7 L 304.2,40.1" fill="none" stroke="#2563eb" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M 35.8,299.9 L 42.1,293.3 L 48.1,287.1 L 53.8,281.1 L 59.2,275.4 L 64.3,270.0 L 69.2,264.9 L 73.8,260.0 L 78.2,255.3 L 82.4,250.8 L 86.3,246.5 L 90.0,242.4 L 93.5,238.5 L 96.9,234.7 L 100.0,231.2 L 103.0,227.7 L 105.8,224.5 L 108.4,221.3 L 110.9,218.3 L 113.3,215.4 L 115.5,212.6 L 117.5,210.0 L 119.5,207.4 L 121.3,204.9 L 123.0,202.5 L 124.5,200.2 L 126.0,198.0 L 127.3,195.8 L 128.6,193.7 L 129.7,191.6 L 130.7,189.7 L 131.7,187.7 L 132.5,185.8 L 133.2,184.0 L 133.9,182.1 L 134.5,180.4 L 134.9,178.6 L 135.3,176.8 L 135.6,175.1 L 135.8,173.4 L 136.0,171.7 L 136.0,170.0 L 136.0,168.3 L 135.8,166.6 L 135.6,164.9 L 135.3,163.2 L 134.9,161.4 L 134.5,159.6 L 133.9,157.9 L 133.2,156.0 L 132.5,154.2 L 131.7,152.3 L 130.7,150.3 L 129.7,148.4 L 128.6,146.3 L 127.3,144.2 L 126.0,142.0 L 124.5,139.8 L 123.0,137.5 L 121.3,135.1 L 119.5,132.6 L 117.5,130.0 L 115.5,127.4 L 113.3,124.6 L 110.9,121.7 L 108.4,118.7 L 105.8,115.5 L 103.0,112.3 L 100.0,108.8 L 96.9,105.3 L 93.5,101.5 L 90.0,97.6 L 86.3,93.5 L 82.4,89.2 L 78.2,84.7 L 73.8,80.0 L 69.2,75.1 L 64.3,70.0 L 59.2,64.6 L 53.8,58.9 L 48.1,52.9 L 42.1,46.7 L 35.8,40.1" fill="none" stroke="#2563eb" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="204.0" cy="170.0" r="4" fill="#dc2626"/>
+  <circle cx="136.0" cy="170.0" r="4" fill="#dc2626"/>
+  <text x="192.0" y="188.0" font-family="Times New Roman, serif" font-size="13" fill="#334155" text-anchor="middle">1</text>
+  <text x="150.0" y="188.0" font-family="Times New Roman, serif" font-size="13" fill="#334155" text-anchor="middle">−1</text>
+  <text x="222.0" y="64.0" font-family="Times New Roman, serif" font-weight="bold" font-size="13" fill="#64748b" text-anchor="start">y = x</text>
+  <text x="214.0" y="288.0" font-family="Times New Roman, serif" font-weight="bold" font-size="13" fill="#64748b" text-anchor="start">y = −x</text>
+</svg><div style="font-family:sans-serif;font-size:13px;color:#475569;text-align:center;margin-top:6px;">Hipérbole x² − y² = 1: dois ramos que cortam o eixo x em ±1 e se aproximam das assíntotas y = ±x (tracejadas).</div></div>`;
+
+const C2_SVG_GRA7 = `<div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px;display:flex;flex-direction:column;align-items:center;">
+<svg viewBox="0 0 380 300" width="380" height="300" style="max-width:100%;height:auto;" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="c2arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#334155"/></marker></defs>
+  <path d="M 294.0,188.7 L 294.0,186.0 L 293.9,183.3 L 293.7,180.6 L 293.4,177.9 L 293.1,175.2 L 292.7,172.5 L 292.3,169.9 L 291.7,167.2 L 291.1,164.6 L 290.5,162.0 L 289.7,159.4 L 288.9,156.8 L 288.0,154.2 L 287.1,151.7 L 286.1,149.2 L 285.0,146.7 L 283.9,144.3 L 282.7,141.9 L 281.4,139.5 L 280.1,137.1 L 278.7,134.8 L 277.2,132.5 L 275.7,130.3 L 274.1,128.1 L 272.5,125.9 L 270.8,123.8 L 269.1,121.7 L 267.3,119.7 L 265.4,117.7 L 263.5,115.8 L 261.6,113.9 L 259.6,112.0 L 257.5,110.3 L 255.4,108.5 L 253.3,106.9 L 251.1,105.2 L 248.9,103.7 L 246.6,102.2 L 244.3,100.7 L 242.0,99.4 L 239.6,98.1 L 237.2,96.8 L 234.8,95.6 L 232.3,94.5 L 229.8,93.4 L 227.3,92.4 L 224.7,91.5 L 222.1,90.6 L 219.5,89.8 L 216.9,89.1 L 214.3,88.4 L 211.6,87.8 L 209.0,87.3 L 206.3,86.8 L 203.6,86.4 L 200.9,86.1 L 198.2,85.9 L 195.4,85.7 L 192.7,85.6 L 190.0,85.6 L 187.3,85.6 L 184.6,85.7 L 181.8,85.9 L 179.1,86.1 L 176.4,86.4 L 173.7,86.8 L 171.0,87.3 L 168.4,87.8 L 165.7,88.4 L 163.1,89.1 L 160.5,89.8 L 157.9,90.6 L 155.3,91.5 L 152.7,92.4 L 150.2,93.4 L 147.7,94.5 L 145.2,95.6 L 142.8,96.8 L 140.4,98.1 L 138.0,99.4 L 135.7,100.7 L 133.4,102.2 L 131.1,103.7 L 128.9,105.2 L 126.7,106.9 L 124.6,108.5 L 122.5,110.3 L 120.4,112.0 L 118.4,113.9 L 116.5,115.8 L 114.6,117.7 L 112.7,119.7 L 110.9,121.7 L 109.2,123.8 L 107.5,125.9 L 105.9,128.1 L 104.3,130.3 L 102.8,132.5 L 101.3,134.8 L 99.9,137.1 L 98.6,139.5 L 97.3,141.9 L 96.1,144.3 L 95.0,146.7 L 93.9,149.2 L 92.9,151.7 L 92.0,154.2 L 91.1,156.8 L 90.3,159.4 L 89.5,162.0 L 88.9,164.6 L 88.3,167.2 L 87.7,169.9 L 87.3,172.5 L 86.9,175.2 L 86.6,177.9 L 86.3,180.6 L 86.1,183.3 L 86.0,186.0 L 86.0,188.7 Z" fill="#93c5fd" fill-opacity="0.45" stroke="none" fill-rule="evenodd"/>
+  <line x1="34.0" y1="188.7" x2="356.0" y2="188.7" stroke="#334155" stroke-width="1.5" marker-end="url(#c2arrow)"/>
+  <line x1="190.0" y1="266.0" x2="190.0" y2="24.0" stroke="#334155" stroke-width="1.5" marker-end="url(#c2arrow)"/>
+  <text x="364.0" y="193.7" font-family="Times New Roman, serif" font-style="italic" font-size="18" fill="#0f172a" text-anchor="start">x</text>
+  <text x="186.0" y="18.0" font-family="Times New Roman, serif" font-style="italic" font-size="18" fill="#0f172a" text-anchor="start">y</text>
+  <path d="M 294.0,188.7 L 294.0,186.0 L 293.9,183.3 L 293.7,180.6 L 293.4,177.9 L 293.1,175.2 L 292.7,172.5 L 292.3,169.9 L 291.7,167.2 L 291.1,164.6 L 290.5,162.0 L 289.7,159.4 L 288.9,156.8 L 288.0,154.2 L 287.1,151.7 L 286.1,149.2 L 285.0,146.7 L 283.9,144.3 L 282.7,141.9 L 281.4,139.5 L 280.1,137.1 L 278.7,134.8 L 277.2,132.5 L 275.7,130.3 L 274.1,128.1 L 272.5,125.9 L 270.8,123.8 L 269.1,121.7 L 267.3,119.7 L 265.4,117.7 L 263.5,115.8 L 261.6,113.9 L 259.6,112.0 L 257.5,110.3 L 255.4,108.5 L 253.3,106.9 L 251.1,105.2 L 248.9,103.7 L 246.6,102.2 L 244.3,100.7 L 242.0,99.4 L 239.6,98.1 L 237.2,96.8 L 234.8,95.6 L 232.3,94.5 L 229.8,93.4 L 227.3,92.4 L 224.7,91.5 L 222.1,90.6 L 219.5,89.8 L 216.9,89.1 L 214.3,88.4 L 211.6,87.8 L 209.0,87.3 L 206.3,86.8 L 203.6,86.4 L 200.9,86.1 L 198.2,85.9 L 195.4,85.7 L 192.7,85.6 L 190.0,85.6 L 187.3,85.6 L 184.6,85.7 L 181.8,85.9 L 179.1,86.1 L 176.4,86.4 L 173.7,86.8 L 171.0,87.3 L 168.4,87.8 L 165.7,88.4 L 163.1,89.1 L 160.5,89.8 L 157.9,90.6 L 155.3,91.5 L 152.7,92.4 L 150.2,93.4 L 147.7,94.5 L 145.2,95.6 L 142.8,96.8 L 140.4,98.1 L 138.0,99.4 L 135.7,100.7 L 133.4,102.2 L 131.1,103.7 L 128.9,105.2 L 126.7,106.9 L 124.6,108.5 L 122.5,110.3 L 120.4,112.0 L 118.4,113.9 L 116.5,115.8 L 114.6,117.7 L 112.7,119.7 L 110.9,121.7 L 109.2,123.8 L 107.5,125.9 L 105.9,128.1 L 104.3,130.3 L 102.8,132.5 L 101.3,134.8 L 99.9,137.1 L 98.6,139.5 L 97.3,141.9 L 96.1,144.3 L 95.0,146.7 L 93.9,149.2 L 92.9,151.7 L 92.0,154.2 L 91.1,156.8 L 90.3,159.4 L 89.5,162.0 L 88.9,164.6 L 88.3,167.2 L 87.7,169.9 L 87.3,172.5 L 86.9,175.2 L 86.6,177.9 L 86.3,180.6 L 86.1,183.3 L 86.0,186.0 L 86.0,188.7" fill="none" stroke="#2563eb" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M 86.0,188.7 L 294.0,188.7" fill="none" stroke="#2563eb" stroke-width="2.6" stroke-linecap="round"/>
+  <text x="304.0" y="206.7" font-family="Times New Roman, serif" font-size="13" fill="#334155" text-anchor="middle">2</text>
+  <text x="74.0" y="206.7" font-family="Times New Roman, serif" font-size="13" fill="#334155" text-anchor="middle">−2</text>
+  <text x="200.0" y="79.6" font-family="Times New Roman, serif" font-size="13" fill="#334155" text-anchor="middle">2</text>
+  <text x="210.8" y="147.4" font-family="Times New Roman, serif" font-weight="bold" font-size="18" fill="#1e3a8a" text-anchor="start">D</text>
+</svg><div style="font-family:sans-serif;font-size:13px;color:#475569;text-align:center;margin-top:6px;">D = {x² + y² ≤ 4, y ≥ 0}: metade de cima do disco de raio 2. Borda em linha cheia: ela pertence a D.</div></div>`;
+
+const C2_SVG_GRA8 = `<div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px;display:flex;flex-direction:column;align-items:center;">
+<svg viewBox="0 0 340 340" width="340" height="340" style="max-width:100%;height:auto;" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="c2arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#334155"/></marker></defs>
+  <path d="M 260.7,170.0 L 260.5,165.3 L 260.2,160.5 L 259.6,155.8 L 258.7,151.1 L 257.6,146.5 L 256.2,142.0 L 254.6,137.5 L 252.8,133.1 L 250.8,128.8 L 248.5,124.7 L 246.0,120.6 L 243.4,116.7 L 240.5,112.9 L 237.4,109.3 L 234.1,105.9 L 230.7,102.6 L 227.1,99.5 L 223.3,96.6 L 219.4,94.0 L 215.3,91.5 L 211.2,89.2 L 206.9,87.2 L 202.5,85.4 L 198.0,83.8 L 193.5,82.4 L 188.9,81.3 L 184.2,80.4 L 179.5,79.8 L 174.7,79.5 L 170.0,79.3 L 165.3,79.5 L 160.5,79.8 L 155.8,80.4 L 151.1,81.3 L 146.5,82.4 L 142.0,83.8 L 137.5,85.4 L 133.1,87.2 L 128.8,89.2 L 124.7,91.5 L 120.6,94.0 L 116.7,96.6 L 112.9,99.5 L 109.3,102.6 L 105.9,105.9 L 102.6,109.3 L 99.5,112.9 L 96.6,116.7 L 94.0,120.6 L 91.5,124.7 L 89.2,128.8 L 87.2,133.1 L 85.4,137.5 L 83.8,142.0 L 82.4,146.5 L 81.3,151.1 L 80.4,155.8 L 79.8,160.5 L 79.5,165.3 L 79.3,170.0 L 79.5,174.7 L 79.8,179.5 L 80.4,184.2 L 81.3,188.9 L 82.4,193.5 L 83.8,198.0 L 85.4,202.5 L 87.2,206.9 L 89.2,211.2 L 91.5,215.3 L 94.0,219.4 L 96.6,223.3 L 99.5,227.1 L 102.6,230.7 L 105.9,234.1 L 109.3,237.4 L 112.9,240.5 L 116.7,243.4 L 120.6,246.0 L 124.7,248.5 L 128.8,250.8 L 133.1,252.8 L 137.5,254.6 L 142.0,256.2 L 146.5,257.6 L 151.1,258.7 L 155.8,259.6 L 160.5,260.2 L 165.3,260.5 L 170.0,260.7 L 174.7,260.5 L 179.5,260.2 L 184.2,259.6 L 188.9,258.7 L 193.5,257.6 L 198.0,256.2 L 202.5,254.6 L 206.9,252.8 L 211.2,250.8 L 215.3,248.5 L 219.4,246.0 L 223.3,243.4 L 227.1,240.5 L 230.7,237.4 L 234.1,234.1 L 237.4,230.7 L 240.5,227.1 L 243.4,223.3 L 246.0,219.4 L 248.5,215.3 L 250.8,211.2 L 252.8,206.9 L 254.6,202.5 L 256.2,198.0 L 257.6,193.5 L 258.7,188.9 L 259.6,184.2 L 260.2,179.5 L 260.5,174.7 L 260.7,170.0 L 215.3,170.0 L 215.3,172.4 L 215.1,174.7 L 214.8,177.1 L 214.3,179.4 L 213.8,181.7 L 213.1,184.0 L 212.3,186.2 L 211.4,188.4 L 210.4,190.6 L 209.3,192.7 L 208.0,194.7 L 206.7,196.6 L 205.2,198.5 L 203.7,200.3 L 202.1,202.1 L 200.3,203.7 L 198.5,205.2 L 196.6,206.7 L 194.7,208.0 L 192.7,209.3 L 190.6,210.4 L 188.4,211.4 L 186.2,212.3 L 184.0,213.1 L 181.7,213.8 L 179.4,214.3 L 177.1,214.8 L 174.7,215.1 L 172.4,215.3 L 170.0,215.3 L 167.6,215.3 L 165.3,215.1 L 162.9,214.8 L 160.6,214.3 L 158.3,213.8 L 156.0,213.1 L 153.8,212.3 L 151.6,211.4 L 149.4,210.4 L 147.3,209.3 L 145.3,208.0 L 143.4,206.7 L 141.5,205.2 L 139.7,203.7 L 137.9,202.1 L 136.3,200.3 L 134.8,198.5 L 133.3,196.6 L 132.0,194.7 L 130.7,192.7 L 129.6,190.6 L 128.6,188.4 L 127.7,186.2 L 126.9,184.0 L 126.2,181.7 L 125.7,179.4 L 125.2,177.1 L 124.9,174.7 L 124.7,172.4 L 124.7,170.0 L 124.7,167.6 L 124.9,165.3 L 125.2,162.9 L 125.7,160.6 L 126.2,158.3 L 126.9,156.0 L 127.7,153.8 L 128.6,151.6 L 129.6,149.4 L 130.7,147.3 L 132.0,145.3 L 133.3,143.4 L 134.8,141.5 L 136.3,139.7 L 137.9,137.9 L 139.7,136.3 L 141.5,134.8 L 143.4,133.3 L 145.3,132.0 L 147.3,130.7 L 149.4,129.6 L 151.6,128.6 L 153.8,127.7 L 156.0,126.9 L 158.3,126.2 L 160.6,125.7 L 162.9,125.2 L 165.3,124.9 L 167.6,124.7 L 170.0,124.7 L 172.4,124.7 L 174.7,124.9 L 177.1,125.2 L 179.4,125.7 L 181.7,126.2 L 184.0,126.9 L 186.2,127.7 L 188.4,128.6 L 190.6,129.6 L 192.7,130.7 L 194.7,132.0 L 196.6,133.3 L 198.5,134.8 L 200.3,136.3 L 202.1,137.9 L 203.7,139.7 L 205.2,141.5 L 206.7,143.4 L 208.0,145.3 L 209.3,147.3 L 210.4,149.4 L 211.4,151.6 L 212.3,153.8 L 213.1,156.0 L 213.8,158.3 L 214.3,160.6 L 214.8,162.9 L 215.1,165.3 L 215.3,167.6 L 215.3,170.0 Z" fill="#93c5fd" fill-opacity="0.45" stroke="none" fill-rule="evenodd"/>
+  <line x1="34.0" y1="170.0" x2="316.0" y2="170.0" stroke="#334155" stroke-width="1.5" marker-end="url(#c2arrow)"/>
+  <line x1="170.0" y1="306.0" x2="170.0" y2="24.0" stroke="#334155" stroke-width="1.5" marker-end="url(#c2arrow)"/>
+  <text x="324.0" y="175.0" font-family="Times New Roman, serif" font-style="italic" font-size="18" fill="#0f172a" text-anchor="start">x</text>
+  <text x="166.0" y="18.0" font-family="Times New Roman, serif" font-style="italic" font-size="18" fill="#0f172a" text-anchor="start">y</text>
+  <path d="M 260.7,170.0 L 260.5,165.3 L 260.2,160.5 L 259.6,155.8 L 258.7,151.1 L 257.6,146.5 L 256.2,142.0 L 254.6,137.5 L 252.8,133.1 L 250.8,128.8 L 248.5,124.7 L 246.0,120.6 L 243.4,116.7 L 240.5,112.9 L 237.4,109.3 L 234.1,105.9 L 230.7,102.6 L 227.1,99.5 L 223.3,96.6 L 219.4,94.0 L 215.3,91.5 L 211.2,89.2 L 206.9,87.2 L 202.5,85.4 L 198.0,83.8 L 193.5,82.4 L 188.9,81.3 L 184.2,80.4 L 179.5,79.8 L 174.7,79.5 L 170.0,79.3 L 165.3,79.5 L 160.5,79.8 L 155.8,80.4 L 151.1,81.3 L 146.5,82.4 L 142.0,83.8 L 137.5,85.4 L 133.1,87.2 L 128.8,89.2 L 124.7,91.5 L 120.6,94.0 L 116.7,96.6 L 112.9,99.5 L 109.3,102.6 L 105.9,105.9 L 102.6,109.3 L 99.5,112.9 L 96.6,116.7 L 94.0,120.6 L 91.5,124.7 L 89.2,128.8 L 87.2,133.1 L 85.4,137.5 L 83.8,142.0 L 82.4,146.5 L 81.3,151.1 L 80.4,155.8 L 79.8,160.5 L 79.5,165.3 L 79.3,170.0 L 79.5,174.7 L 79.8,179.5 L 80.4,184.2 L 81.3,188.9 L 82.4,193.5 L 83.8,198.0 L 85.4,202.5 L 87.2,206.9 L 89.2,211.2 L 91.5,215.3 L 94.0,219.4 L 96.6,223.3 L 99.5,227.1 L 102.6,230.7 L 105.9,234.1 L 109.3,237.4 L 112.9,240.5 L 116.7,243.4 L 120.6,246.0 L 124.7,248.5 L 128.8,250.8 L 133.1,252.8 L 137.5,254.6 L 142.0,256.2 L 146.5,257.6 L 151.1,258.7 L 155.8,259.6 L 160.5,260.2 L 165.3,260.5 L 170.0,260.7 L 174.7,260.5 L 179.5,260.2 L 184.2,259.6 L 188.9,258.7 L 193.5,257.6 L 198.0,256.2 L 202.5,254.6 L 206.9,252.8 L 211.2,250.8 L 215.3,248.5 L 219.4,246.0 L 223.3,243.4 L 227.1,240.5 L 230.7,237.4 L 234.1,234.1 L 237.4,230.7 L 240.5,227.1 L 243.4,223.3 L 246.0,219.4 L 248.5,215.3 L 250.8,211.2 L 252.8,206.9 L 254.6,202.5 L 256.2,198.0 L 257.6,193.5 L 258.7,188.9 L 259.6,184.2 L 260.2,179.5 L 260.5,174.7 L 260.7,170.0" fill="none" stroke="#2563eb" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M 215.3,170.0 L 215.3,167.6 L 215.1,165.3 L 214.8,162.9 L 214.3,160.6 L 213.8,158.3 L 213.1,156.0 L 212.3,153.8 L 211.4,151.6 L 210.4,149.4 L 209.3,147.3 L 208.0,145.3 L 206.7,143.4 L 205.2,141.5 L 203.7,139.7 L 202.1,137.9 L 200.3,136.3 L 198.5,134.8 L 196.6,133.3 L 194.7,132.0 L 192.7,130.7 L 190.6,129.6 L 188.4,128.6 L 186.2,127.7 L 184.0,126.9 L 181.7,126.2 L 179.4,125.7 L 177.1,125.2 L 174.7,124.9 L 172.4,124.7 L 170.0,124.7 L 167.6,124.7 L 165.3,124.9 L 162.9,125.2 L 160.6,125.7 L 158.3,126.2 L 156.0,126.9 L 153.8,127.7 L 151.6,128.6 L 149.4,129.6 L 147.3,130.7 L 145.3,132.0 L 143.4,133.3 L 141.5,134.8 L 139.7,136.3 L 137.9,137.9 L 136.3,139.7 L 134.8,141.5 L 133.3,143.4 L 132.0,145.3 L 130.7,147.3 L 129.6,149.4 L 128.6,151.6 L 127.7,153.8 L 126.9,156.0 L 126.2,158.3 L 125.7,160.6 L 125.2,162.9 L 124.9,165.3 L 124.7,167.6 L 124.7,170.0 L 124.7,172.4 L 124.9,174.7 L 125.2,177.1 L 125.7,179.4 L 126.2,181.7 L 126.9,184.0 L 127.7,186.2 L 128.6,188.4 L 129.6,190.6 L 130.7,192.7 L 132.0,194.7 L 133.3,196.6 L 134.8,198.5 L 136.3,200.3 L 137.9,202.1 L 139.7,203.7 L 141.5,205.2 L 143.4,206.7 L 145.3,208.0 L 147.3,209.3 L 149.4,210.4 L 151.6,211.4 L 153.8,212.3 L 156.0,213.1 L 158.3,213.8 L 160.6,214.3 L 162.9,214.8 L 165.3,215.1 L 167.6,215.3 L 170.0,215.3 L 172.4,215.3 L 174.7,215.1 L 177.1,214.8 L 179.4,214.3 L 181.7,213.8 L 184.0,213.1 L 186.2,212.3 L 188.4,211.4 L 190.6,210.4 L 192.7,209.3 L 194.7,208.0 L 196.6,206.7 L 198.5,205.2 L 200.3,203.7 L 202.1,202.1 L 203.7,200.3 L 205.2,198.5 L 206.7,196.6 L 208.0,194.7 L 209.3,192.7 L 210.4,190.6 L 211.4,188.4 L 212.3,186.2 L 213.1,184.0 L 213.8,181.7 L 214.3,179.4 L 214.8,177.1 L 215.1,174.7 L 215.3,172.4 L 215.3,170.0" fill="none" stroke="#dc2626" stroke-width="2.6" stroke-dasharray="6,5" stroke-linecap="round"/>
+  <text x="270.7" y="188.0" font-family="Times New Roman, serif" font-size="13" fill="#334155" text-anchor="middle">2</text>
+  <text x="223.3" y="188.0" font-family="Times New Roman, serif" font-size="13" fill="#334155" text-anchor="middle">1</text>
+  <text x="217.6" y="122.4" font-family="Times New Roman, serif" font-weight="bold" font-size="18" fill="#1e3a8a" text-anchor="start">D</text>
+</svg><div style="font-family:sans-serif;font-size:13px;color:#475569;text-align:center;margin-top:6px;">D = {1 &lt; x² + y² ≤ 4}: anel entre os raios 1 e 2. Círculo externo cheio (pertence a D); interno tracejado (não pertence).</div></div>`;
+
+(function(){
+  const C2 = window.COURSES_DATA["calc2"];
+  C2.originConfig["Listas de IA"] = { sequential: true };
+  C2.sections.unshift({ id: "prerequisitos", title: "Pré-requisitos: gráficos no plano", etapa: "P1" });
+  const IA = "Listas de IA";
+  C2.topics.unshift({materia:"Pré-requisitos", subtopico:"Gráficos no plano", secId:"prerequisitos", exercicios:[
+  {id:"GRA-001", numero:9001, ref:"Pré-requisito · retas", origem:IA, dificuldade:"Fácil", relevancia:"Alta",
+   enunciado:C2_T`Esboce no plano a reta \( 2x + y = 4 \).`,
+   resposta:C2_res(
+     C2_T`Reta que passa por \( (2, 0) \) e \( (0, 4) \), ou seja, \( y = -2x + 4 \).`,
+     C2_T`Uma reta fica determinada por <b>dois pontos</b>. Os mais fáceis são os cortes com os eixos:<br>
+      • \( x = 0 \Rightarrow y = 4 \): ponto \( (0, 4) \).<br>
+      • \( y = 0 \Rightarrow 2x = 4 \Rightarrow x = 2 \): ponto \( (2, 0) \).<br><br>
+      Ligue os dois pontos. Isolando \( y \): \( y = -2x + 4 \) (inclinação \( -2 \), desce da esquerda para a direita).`,
+     C2_SVG_GRA1)},
+  {id:"GRA-002", numero:9002, ref:"Pré-requisito · parábolas", origem:IA, dificuldade:"Fácil", relevancia:"Alta",
+   enunciado:C2_T`Esboce a parábola \( y = x^2 - 4 \), indicando o vértice e onde ela corta o eixo \( x \).`,
+   resposta:C2_res(
+     C2_T`Parábola aberta para cima, vértice \( (0, -4) \), cortando o eixo \( x \) em \( x = \pm 2 \).`,
+     C2_T`• É a parábola \( y = x^2 \) <b>descida 4 unidades</b> (o \( -4 \) desloca o gráfico para baixo).<br>
+      • Coeficiente de \( x^2 \) positivo \( \Rightarrow \) abre para cima.<br>
+      • Vértice: \( x = 0 \Rightarrow y = -4 \).<br>
+      • Raízes: \( x^2 - 4 = 0 \Rightarrow x = \pm 2 \).`,
+     C2_SVG_GRA2)},
+  {id:"GRA-003", numero:9003, ref:"Pré-requisito · parábolas", origem:IA, dificuldade:"Médio", relevancia:"Alta",
+   enunciado:C2_T`Esboce a curva \( x = y^2 \).`,
+   resposta:C2_res(
+     C2_T`Parábola "deitada", com vértice na origem e aberta para a <b>direita</b>.`,
+     C2_T`Aqui os papéis se invertem: é \( x \) que depende de \( y \). Monte uma tabela escolhendo \( y \):<br>
+      • \( y = 0 \Rightarrow x = 0 \)<br>
+      • \( y = \pm 1 \Rightarrow x = 1 \)<br>
+      • \( y = \pm 2 \Rightarrow x = 4 \)<br><br>
+      Como \( y^2 \ge 0 \), a curva só existe para \( x \ge 0 \). Esse formato aparece muito em curvas de nível, por exemplo em \( T(x,y) = x + y^2 - 1 \).`,
+     C2_SVG_GRA3)},
+  {id:"GRA-004", numero:9004, ref:"Pré-requisito · circunferências", origem:IA, dificuldade:"Médio", relevancia:"Alta",
+   enunciado:C2_T`Identifique e esboce a curva \( x^2 + y^2 - 6x + 5 = 0 \).`,
+   resposta:C2_res(
+     C2_T`$$ (x - 3)^2 + y^2 = 4 $$ Circunferência de centro \( (3, 0) \) e raio \( 2 \).`,
+     C2_T`A forma padrão da circunferência é \( (x - a)^2 + (y - b)^2 = r^2 \), com centro \( (a, b) \) e raio \( r \). Para chegar nela, <b>complete o quadrado</b> em \( x \):
+      $$ x^2 - 6x = (x - 3)^2 - 9 $$
+      (metade de \( -6 \) é \( -3 \); \( (x-3)^2 = x^2 - 6x + 9 \), então desconta o 9). Substituindo:
+      $$ (x - 3)^2 - 9 + y^2 + 5 = 0 \iff (x - 3)^2 + y^2 = 4. $$
+      Centro \( (3, 0) \), raio \( \sqrt{4} = 2 \): corta o eixo \( x \) em \( 1 \) e \( 5 \).`,
+     C2_SVG_GRA4)},
+  {id:"GRA-005", numero:9005, ref:"Pré-requisito · elipses", origem:IA, dificuldade:"Fácil", relevancia:"Alta",
+   enunciado:C2_T`Esboce a curva \( \dfrac{x^2}{9} + \dfrac{y^2}{4} = 1 \).`,
+   resposta:C2_res(
+     C2_T`Elipse centrada na origem, cortando o eixo \( x \) em \( \pm 3 \) e o eixo \( y \) em \( \pm 2 \).`,
+     C2_T`A forma \( \dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} = 1 \) é uma <b>elipse</b>. Para desenhar, ache os cortes com os eixos:<br>
+      • \( y = 0 \Rightarrow x^2 = 9 \Rightarrow x = \pm 3 \).<br>
+      • \( x = 0 \Rightarrow y^2 = 4 \Rightarrow y = \pm 2 \).<br><br>
+      Ligue os 4 pontos com uma curva oval. Se os dois denominadores fossem iguais, seria uma circunferência.`,
+     C2_SVG_GRA5)},
+  {id:"GRA-006", numero:9006, ref:"Pré-requisito · hipérboles", origem:IA, dificuldade:"Médio", relevancia:"Alta",
+   enunciado:C2_T`Esboce a curva \( x^2 - y^2 = 1 \) e indique suas assíntotas.`,
+   resposta:C2_res(
+     C2_T`Hipérbole com dois ramos, vértices \( (\pm 1, 0) \) e assíntotas \( y = x \) e \( y = -x \).`,
+     C2_T`O <b>sinal de menos</b> entre os quadrados indica hipérbole.<br>
+      • \( y = 0 \Rightarrow x^2 = 1 \Rightarrow x = \pm 1 \): vértices \( (\pm 1, 0) \).<br>
+      • \( x = 0 \Rightarrow -y^2 = 1 \): impossível, então a curva <b>não corta</b> o eixo \( y \).<br>
+      • Para \( x \) e \( y \) grandes, o "1" fica desprezível: \( x^2 \approx y^2 \Rightarrow y \approx \pm x \). Essas são as assíntotas.<br><br>
+      Os ramos abrem para a esquerda e para a direita. (Já \( y^2 - x^2 = 1 \) abriria para cima e para baixo.)`,
+     C2_SVG_GRA6)},
+  {id:"GRA-007", numero:9007, ref:"Pré-requisito · regiões", origem:IA, dificuldade:"Médio", relevancia:"Alta",
+   enunciado:C2_T`Esboce a região \( D = \{(x,y) \in \mathbb{R}^2 \;;\; x^2 + y^2 \le 4 \ \text{e}\ y \ge 0\} \).`,
+   resposta:C2_res(
+     C2_T`Metade de cima do disco de raio 2 centrado na origem, com a borda incluída.`,
+     C2_T`Para desenhar uma região dada por desigualdades:<br>
+      <b>1. Desenhe as bordas</b> trocando "\( \le \)" por "\( = \)": \( x^2 + y^2 = 4 \) (circunferência de raio 2) e \( y = 0 \) (eixo \( x \)).<br>
+      <b>2. Escolha o lado</b> testando um ponto: \( (0, 0) \) dá \( 0 \le 4 \) ✓, então é o <b>interior</b> do círculo. E \( y \ge 0 \) é o semiplano de cima.<br>
+      <b>3. Faça a interseção</b>: o semidisco superior.<br>
+      <b>4. Borda</b>: com \( \le \) e \( \ge \) ela pertence à região, então linha <b>cheia</b>.`,
+     C2_SVG_GRA7)},
+  {id:"GRA-008", numero:9008, ref:"Pré-requisito · regiões", origem:IA, dificuldade:"Difícil", relevancia:"Alta",
+   enunciado:C2_T`Esboce a região \( D = \{(x,y) \in \mathbb{R}^2 \;;\; 1 < x^2 + y^2 \le 4\} \).`,
+   resposta:C2_res(
+     C2_T`Anel entre as circunferências de raio 1 e raio 2: a externa pertence a \( D \), a interna não.`,
+     C2_T`<b>1. Bordas</b>: \( x^2 + y^2 = 1 \) (raio 1) e \( x^2 + y^2 = 4 \) (raio 2).<br>
+      <b>2. Lado</b>: \( x^2 + y^2 \) é o quadrado da distância à origem; a região fica entre as duas. Teste \( (1{,}5;\ 0) \): \( 1 < 2{,}25 \le 4 \) ✓.<br>
+      <b>3. Bordas incluídas?</b> "\( 1 < \)" é estrita: o círculo de raio 1 <b>não pertence</b> (linha tracejada). "\( \le 4 \)": o de raio 2 <b>pertence</b> (linha cheia).<br><br>
+      Esse tipo de região aparece como domínio, por exemplo em \( f(x,y) = \sqrt{4 - x^2 - y^2} + \ln(x^2 + y^2 - 1) \).`,
+     C2_SVG_GRA8)},
+  ]});
+})();
