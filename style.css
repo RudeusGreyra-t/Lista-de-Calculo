@@ -564,6 +564,9 @@ h3.subtopic {
   overflow-x: auto;
 }
 .webtex-block img { max-width: 100%; height: auto; }
+/* Matemática Financeira: no celular, fórmula larga começa pela esquerda e rola até o fim */
+.mf-eq .webtex-block { justify-content: safe center; }
+@media (max-width: 600px) { .mf-eq { font-size: 0.56em; } }
 .webtex-inline {
   vertical-align: middle;
   margin: 0 4px;
