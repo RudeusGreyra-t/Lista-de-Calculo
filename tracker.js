@@ -742,7 +742,27 @@
     _debug: { PLAN, get items() { return items; }, stats: () => stats() },
   };
 
+  /* ---------------- ATUALIZAÇÃO AUTOMÁTICA ----------------
+     Ao mudar o site, atualize SITE_VERSION aqui E o "v" de version.json (o mesmo valor).
+     Um aparelho com a página antiga em cache vê a diferença e recarrega a versão nova. */
+  const SITE_VERSION = "2026-12-24-1";
+  async function checkVersion() {
+    try {
+      const r = await fetch("version.json?t=" + Date.now(), { cache: "no-store" });
+      if (!r.ok) return;
+      const v = (await r.json()).v;
+      if (!v || v === SITE_VERSION) return;
+      if (sessionStorage.getItem("trk_reload_for") === v) return;   // evita recarregar em loop
+      sessionStorage.setItem("trk_reload_for", v);
+      if (saveTimer) { clearTimeout(saveTimer); saveTimer = null; await flush(); } // não perde marcações
+      const q = new URLSearchParams(location.search);
+      q.set("v", v);                                                 // endereço novo = sem cache
+      location.replace(location.pathname + "?" + q.toString() + location.hash);
+    } catch (e) {}
+  }
+
   function init() {
+    checkVersion();
     buildPlanIndex();
     let saved = localStorage.getItem(LS_ID);
     if (saved && PROTEGIDAS.has(saved)) {           // sessão antiga sem senha: sai e pede login de novo
@@ -760,7 +780,11 @@
       renderHeader();
     }
     window.addEventListener("online", () => { if (trkId) pull(); });
-    document.addEventListener("visibilitychange", () => { if (trkId && document.visibilityState === "visible") pull(); });
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState !== "visible") return;
+      checkVersion();
+      if (trkId) pull();
+    });
   }
   if (document.readyState === "loading") window.addEventListener("DOMContentLoaded", init);
   else init();
