@@ -123,6 +123,10 @@
     return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
   }
   const idFromPass = (pass) => sha256("lista-de-calculo|recesso|" + pass.trim());
+  // Palavras-chave que também pedem senha (guardadas só como código, nunca como texto).
+  // O progresso passa a ficar num endereço gerado por palavra-chave + senha; o antigo é esvaziado.
+  const PROTEGIDAS = new Set(["41696cb3ec26a95c6db3eebc97b5b0f62bc55fccd4b027d26c03404d4dea39fb"]);
+  const idWithSenha = (pass, senha) => sha256("lista-de-calculo|recesso|" + pass.trim() + "|senha|" + senha);
 
   // Firestore via REST (sem SDK)
   async function remoteGet(id) {
@@ -132,9 +136,10 @@
     const j = await r.json();
     try { return JSON.parse(j.fields.items.stringValue || "{}"); } catch (e) { return {}; }
   }
-  async function remotePut(id, data) {
+  async function remotePut(id, data, marcarMigrado) {
+    if (PROTEGIDAS.has(id) && !marcarMigrado) throw new Error("endereço antigo bloqueado");
     const body = { fields: {
-      items: { stringValue: JSON.stringify(data) },
+      items: { stringValue: JSON.stringify(marcarMigrado ? { _migrado: { s: null, t: Date.now() } } : data) },
       updatedAt: { timestampValue: new Date().toISOString() },
       v: { integerValue: "1" } } };
     const r = await fetch(DOC_URL(id), { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
@@ -270,6 +275,7 @@
       go.disabled = true; err.textContent = "Conectando…";
       try {
         const id = await idFromPass(pass);
+        if (PROTEGIDAS.has(id)) { go.disabled = false; err.textContent = ""; return askSenha(ov, pass, id, close); }
         if (pendingNew === id) { await remotePut(id, loadLocal(id)); close(); return login(id); }
         const remote = await remoteGet(id);
         if (remote === null) {
@@ -280,6 +286,51 @@
           return;
         }
         close(); login(id, remote);
+      } catch (ex) {
+        go.disabled = false;
+        err.textContent = "Não consegui falar com o servidor. Verifique a internet e tente de novo.";
+      }
+    };
+  }
+
+  // 2º passo para palavras-chave protegidas: senha (e, na primeira vez, confirmação + migração)
+  async function askSenha(ov, pass, oldId, close) {
+    const old = await remoteGet(oldId);
+    const primeiraVez = !(old && old._migrado);
+    const form = ov.querySelector("form");
+    form.innerHTML = `
+      <h3>🔒 Senha</h3>
+      <p>${primeiraVez ? "Esta palavra-chave agora é protegida. Crie uma senha (mínimo de 6 caracteres) e digite-a duas vezes. Ela será pedida em todos os aparelhos." : "Esta palavra-chave é protegida. Digite a sua senha."}</p>
+      <input type="password" id="trkSenha" placeholder="senha" autocomplete="${primeiraVez ? "new-password" : "current-password"}">
+      ${primeiraVez ? `<input type="password" id="trkSenha2" placeholder="repita a senha" autocomplete="new-password" style="margin-top:8px">` : ""}
+      <div class="trk-err" id="trkErr"></div>
+      <div class="trk-actions">
+        <button type="button" class="btn" id="trkCancel">Cancelar</button>
+        <button type="submit" class="btn primary" id="trkGo">Entrar</button>
+      </div>`;
+    const err = form.querySelector("#trkErr"), go = form.querySelector("#trkGo");
+    form.querySelector("#trkCancel").onclick = close;
+    form.querySelectorAll("input").forEach((i) => i.addEventListener("input", () => { err.textContent = ""; }));
+    setTimeout(() => form.querySelector("#trkSenha").focus(), 30);
+    form.onsubmit = async (e) => {
+      e.preventDefault();
+      const senha = form.querySelector("#trkSenha").value;
+      if (primeiraVez) {
+        if (senha.length < 6) { err.textContent = "Use pelo menos 6 caracteres."; return; }
+        if (senha !== form.querySelector("#trkSenha2").value) { err.textContent = "As duas senhas não são iguais."; return; }
+      }
+      go.disabled = true; err.textContent = "Conectando…";
+      try {
+        const id = await idWithSenha(pass, senha);
+        const remote = await remoteGet(id);
+        if (remote !== null) { close(); return login(id, remote); }
+        if (!primeiraVez) { go.disabled = false; err.textContent = "Senha incorreta."; return; }
+        // primeira vez: leva o progresso antigo para o endereço novo e esvazia o antigo
+        const dados = merge(old || {}, loadLocal(oldId));
+        await remotePut(id, dados);
+        await remotePut(oldId, null, true);
+        try { localStorage.removeItem(LS_STATE(oldId)); localStorage.removeItem(LS_PENDING(oldId)); } catch (x) {}
+        close(); login(id, dados);
       } catch (ex) {
         go.disabled = false;
         err.textContent = "Não consegui falar com o servidor. Verifique a internet e tente de novo.";
@@ -693,7 +744,11 @@
 
   function init() {
     buildPlanIndex();
-    const saved = localStorage.getItem(LS_ID);
+    let saved = localStorage.getItem(LS_ID);
+    if (saved && PROTEGIDAS.has(saved)) {           // sessão antiga sem senha: sai e pede login de novo
+      try { localStorage.removeItem(LS_ID); } catch (e) {}
+      saved = null;
+    }
     if (saved && /^[0-9a-f]{64}$/.test(saved)) {
       trkId = saved;
       items = loadLocal(saved);
