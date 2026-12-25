@@ -610,11 +610,11 @@
         if (d === t) cls += " today";
         return `<div class="trk-day ${cls}" title="${ddmm(d)}: ${n} feitas · antes do recesso, sem meta">${+d.slice(8)}</div>`;
       }
-      if (!isStudyDay(d)) cls = "off";
+      if (!isStudyDay(d)) cls = (S.doneOn[d] || 0) > 0 ? "pre" : "off";   // dia livre: azul se estudou
       else if (d < t) { const n = S.doneOn[d] || 0; cls = n === 0 ? "miss" : n >= Math.round(S.goalOf(d)) ? "ok" : "low"; }
       else if (d === t) { const n = S.doneOn[d] || 0; cls = n === 0 ? "" : n >= Math.round(S.goalOf(d)) ? "ok" : "low"; }
       if (d === t) cls += " today";
-      const tip = isStudyDay(d) ? `${ddmm(d)}: ${S.doneOn[d] || 0} feitas · meta do dia ${Math.round(S.goalOf(d))}` : `${ddmm(d)}: livre`;
+      const tip = isStudyDay(d) ? `${ddmm(d)}: ${S.doneOn[d] || 0} feitas · meta do dia ${Math.round(S.goalOf(d))}` : `${ddmm(d)}: livre · ${S.doneOn[d] || 0} feitas (sem meta)`;
       return `${sep}<div class="trk-day ${cls}" title="${tip}">${+d.slice(8)}</div>`;
     }).join("");
     const extraAntes = antes ? ` Os dias antes de ${ddmm(PLAN.inicio)} não têm meta: o que você fizer neles adianta o plano.${S.done ? ` Você já adiantou ${S.done}.` : ""}` : "";
@@ -624,7 +624,7 @@
         <div class="trk-sub">Cada quadrado é um dia. ${antes ? "O recesso ainda não começou." : `Você usou ${usedPct}% do tempo e resolveu ${donePct}% das questões (${S.done} de ${S.total}).`}${extraAntes}</div>
         <div class="trk-days">${days}</div>
         <div class="trk-legend">
-          <span><span class="sw" style="background:var(--accent);border-color:transparent"></span>estudou antes do recesso</span>
+          <span><span class="sw" style="background:var(--accent);border-color:transparent"></span>estudou num dia sem meta</span>
           <span><span class="sw" style="background:var(--trk-ok-solid);border-color:transparent"></span>bateu a meta do dia</span>
           <span><span class="sw" style="background:var(--trk-wa-solid);border-color:transparent"></span>estudou, abaixo da meta</span>
           <span><span class="sw" style="background:var(--trk-er-bg);border-color:transparent"></span>não estudou</span>
@@ -745,7 +745,7 @@
   /* ---------------- ATUALIZAÇÃO AUTOMÁTICA ----------------
      Ao mudar o site, atualize SITE_VERSION aqui E o "v" de version.json (o mesmo valor).
      Um aparelho com a página antiga em cache vê a diferença e recarrega a versão nova. */
-  const SITE_VERSION = "2026-12-24-1";
+  const SITE_VERSION = "2026-12-25-1";
   async function checkVersion() {
     try {
       const r = await fetch("version.json?t=" + Date.now(), { cache: "no-store" });
